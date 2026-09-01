@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-31T22:06:54.277Z",
+  "generatedAt": "2026-09-01T18:06:12.645Z",
   "items": {
     "gh_ee99b1b96814aba12ca27a62": {
       "id": "gh_ee99b1b96814aba12ca27a62",
@@ -13,7 +13,16 @@
       "repositoryUrl": "https://github.com/backend-pt/vagas",
       "region": "Europe",
       "country": "Portugal",
+      "sourceLocation": {
+        "country": "Portugal",
+        "countryCode": "PT",
+        "region": "Europe"
+      },
       "tags": [
+        "remoto",
+        "sênior"
+      ],
+      "sourceTags": [
         "remoto",
         "sênior"
       ],
@@ -40,14 +49,6 @@
       "updatedAt": "2026-08-09T19:38:54Z",
       "url": "https://github.com/backend-pt/vagas/issues/156",
       "sourceType": "github-issue",
-      "sourceLocation": {
-        "country": "Portugal",
-        "region": "Europe"
-      },
-      "sourceTags": [
-        "remoto",
-        "sênior"
-      ],
       "jobLocation": {
         "country": "Brazil",
         "countryCode": "BR",
@@ -77,6 +78,12 @@
         ],
         "languages": []
       },
+      "dataProvenance": {
+        "location": "declared",
+        "salary": "inferred",
+        "seniority": "inferred",
+        "workModel": "declared"
+      },
       "sources": [
         {
           "id": "gh_ee99b1b96814aba12ca27a62",
@@ -99,7 +106,7 @@
         "sourceCount": 1
       },
       "freshness": {
-        "ageDays": 22,
+        "ageDays": 23,
         "publishedAt": "2026-08-09T00:08:38Z",
         "status": "fresh"
       }
@@ -116,7 +123,22 @@
       "repositoryUrl": "https://github.com/DevOps-Brasil/Vagas",
       "region": "South America",
       "country": "Brazil",
+      "sourceLocation": {
+        "country": "Brazil",
+        "countryCode": "BR",
+        "region": "South America"
+      },
       "tags": [
+        "clt",
+        "kubernetes",
+        "pa",
+        "pj",
+        "platform",
+        "pleno",
+        "sre",
+        "terraform"
+      ],
+      "sourceTags": [
         "clt",
         "kubernetes",
         "pa",
@@ -149,20 +171,6 @@
       "updatedAt": "2026-08-05T12:06:23Z",
       "url": "https://github.com/DevOps-Brasil/Vagas/issues/483",
       "sourceType": "github-issue",
-      "sourceLocation": {
-        "country": "Brazil",
-        "region": "South America"
-      },
-      "sourceTags": [
-        "clt",
-        "kubernetes",
-        "pa",
-        "pj",
-        "platform",
-        "pleno",
-        "sre",
-        "terraform"
-      ],
       "jobLocation": {
         "workModel": "hybrid",
         "remoteScope": "unspecified",
@@ -192,6 +200,12 @@
         ],
         "languages": []
       },
+      "dataProvenance": {
+        "location": "unknown",
+        "salary": "inferred",
+        "seniority": "inferred",
+        "workModel": "declared"
+      },
       "sources": [
         {
           "id": "gh_eef408b922269c57414905ce",
@@ -214,7 +228,7 @@
         "sourceCount": 1
       },
       "freshness": {
-        "ageDays": 26,
+        "ageDays": 27,
         "publishedAt": "2026-08-05T12:06:01Z",
         "status": "fresh"
       }
@@ -231,7 +245,13 @@
       "repositoryUrl": "https://github.com/jobright-ai/2026-Software-Engineer-New-Grad",
       "region": "North America",
       "country": "United States",
+      "sourceLocation": {
+        "country": "United States",
+        "countryCode": "US",
+        "region": "North America"
+      },
       "tags": [],
+      "sourceTags": [],
       "author": {
         "id": "DanV27",
         "name": "DanV27",
@@ -249,11 +269,6 @@
       "updatedAt": "2026-08-04T21:18:29Z",
       "url": "https://github.com/jobright-ai/2026-Software-Engineer-New-Grad/issues/6",
       "sourceType": "github-issue",
-      "sourceLocation": {
-        "country": "United States",
-        "region": "North America"
-      },
-      "sourceTags": [],
       "jobLocation": {
         "confidence": "unknown"
       },
@@ -268,6 +283,12 @@
         ],
         "workModels": [],
         "languages": []
+      },
+      "dataProvenance": {
+        "location": "unknown",
+        "salary": "unknown",
+        "seniority": "unknown",
+        "workModel": "unknown"
       },
       "sources": [
         {
@@ -308,7 +329,13 @@
       "repositoryUrl": "https://github.com/LinuxSuRen/remote-jobs-in-china",
       "region": "Asia",
       "country": "China",
+      "sourceLocation": {
+        "country": "China",
+        "countryCode": "CN",
+        "region": "Asia"
+      },
       "tags": [],
+      "sourceTags": [],
       "author": {
         "id": "trojanyao",
         "name": "trojanyao",
@@ -326,11 +353,6 @@
       "updatedAt": "2024-11-01T03:11:53Z",
       "url": "https://github.com/LinuxSuRen/remote-jobs-in-china/issues/80",
       "sourceType": "github-issue",
-      "sourceLocation": {
-        "country": "China",
-        "region": "Asia"
-      },
-      "sourceTags": [],
       "jobLocation": {
         "confidence": "unknown"
       },
@@ -341,6 +363,12 @@
         "employmentTypes": [],
         "workModels": [],
         "languages": []
+      },
+      "dataProvenance": {
+        "location": "unknown",
+        "salary": "unknown",
+        "seniority": "unknown",
+        "workModel": "unknown"
       },
       "sources": [
         {
@@ -364,7 +392,7 @@
         "sourceCount": 1
       },
       "freshness": {
-        "ageDays": 668,
+        "ageDays": 669,
         "publishedAt": "2024-11-01T02:54:52Z",
         "status": "stale"
       }
