@@ -1,7 +1,18 @@
 {
-  "generatedAt": "2026-12-01T05:20:20.234Z",
+  "generatedAt": "2026-12-02T00:47:49.578Z",
   "retentionDays": 30,
   "runs": [
+    {
+      "startedAt": "2026-12-02T00:47:38.173Z",
+      "completedAt": "2026-12-02T00:47:49.578Z",
+      "durationMs": 11405,
+      "outcome": "healthy",
+      "communities": 16,
+      "successful": 16,
+      "failed": 0,
+      "noOpenings": 0,
+      "openOpportunities": 145
+    },
     {
       "startedAt": "2026-12-01T05:20:10.160Z",
       "completedAt": "2026-12-01T05:20:20.234Z",
@@ -914,42 +925,16 @@
       "failed": 0,
       "noOpenings": 81,
       "openOpportunities": 683
-    },
-    {
-      "startedAt": "2026-11-02T00:03:55.896Z",
-      "completedAt": "2026-11-02T00:05:30.817Z",
-      "durationMs": 94921,
-      "outcome": "healthy",
-      "communities": 187,
-      "successful": 187,
-      "failed": 0,
-      "noOpenings": 81,
-      "openOpportunities": 683
-    },
-    {
-      "startedAt": "2026-11-01T19:17:19.141Z",
-      "completedAt": "2026-11-01T19:18:47.724Z",
-      "durationMs": 88583,
-      "outcome": "healthy",
-      "communities": 187,
-      "successful": 187,
-      "failed": 0,
-      "noOpenings": 81,
-      "openOpportunities": 683
-    },
-    {
-      "startedAt": "2026-11-01T12:24:08.685Z",
-      "completedAt": "2026-11-01T12:25:40.553Z",
-      "durationMs": 91868,
-      "outcome": "healthy",
-      "communities": 187,
-      "successful": 187,
-      "failed": 0,
-      "noOpenings": 81,
-      "openOpportunities": 684
     }
   ],
   "days": [
+    {
+      "date": "2026-12-02",
+      "runs": 1,
+      "partialRuns": 0,
+      "failedCommunityRuns": 0,
+      "latestOpenOpportunities": 145
+    },
     {
       "date": "2026-12-01",
       "runs": 1,
@@ -1155,17 +1140,10 @@
     },
     {
       "date": "2026-11-02",
-      "runs": 3,
-      "partialRuns": 0,
-      "failedCommunityRuns": 0,
-      "latestOpenOpportunities": 670
-    },
-    {
-      "date": "2026-11-01",
       "runs": 2,
       "partialRuns": 0,
       "failedCommunityRuns": 0,
-      "latestOpenOpportunities": 683
+      "latestOpenOpportunities": 670
     }
   ]
 }
