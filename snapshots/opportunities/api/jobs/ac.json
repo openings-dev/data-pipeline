@@ -1,6 +1,141 @@
 {
-  "generatedAt": "2026-12-08T05:59:44.109Z",
+  "generatedAt": "2026-12-08T17:53:41.114Z",
   "items": {
+    "gh_ac93856e028af56340ad6b7b": {
+      "id": "gh_ac93856e028af56340ad6b7b",
+      "sourceId": "backend-br/vagas#12506",
+      "title": "[Remote] Senior Backend Engineer (Kotlin): Real-Time Market Data, AI-Native - Scanz",
+      "description": "### About the company\n\nScanz is a real-time stock scanner and trader analytics platform for active traders (day traders). Founded in 2004, it is used by 40,000+ traders to identify, plan and make their trades. We are a small, fully remote team across North America, South America, Europe and Australia. This hire joins the backend team and owns our real-time market data pipeline.\n\n### Company website\n\nhttps://scanz.com\n\n### Job description\n\nTwo things:\n\n**1. The real-time market data pipeline**\n- Build and maintain the pipeline from the market data feed to the trader's screen: ingest, normalise, compute the metrics behind every scan, and push results out live (every quote and trade for the US market, turned into numbers traders act on within a second).\n- Keep it fast and correct when volume spikes 10x at the market open: ordering, backpressure, gaps, halts, late data, recovery.\n- Make it provable: replay recorded market days, load tests, and the latency and correctness numbers we watch in Grafana.\n- Own incidents during market hours, end to end.\n\n**2. AI engineering, everywhere**\n- Do your daily work through coding agents (Claude Code or similar), and keep raising what you hand them: larger changes, test generation, replay analysis, incident triage.\n- Build the AI tooling around the pipeline: agents that watch it and explain anomalies, MCP servers that give models safe access to market data, evals that catch a regression before traders do.\n- Work on the backend of our AI features (the in-app assistant's tools and data, model routing, cost).\n- Share what works: your rules files, agents and skills become the team's.\n\nWe don't ship AI slop: you own every line that goes out, whoever typed it.\n\nHours: full time, overlapping US market hours (9:00 to 15:00 New York time, ET) every trading day.\n\nStack: Kotlin, Java, Spring WebFlux, Kotlin Coroutines, RSocket, PostgreSQL (R2DBC, jOOQ), MongoDB, JUnit, Testcontainers, Gradle, AWS, Docker, Kubernetes, Prometheus, Grafana, Loki, Claude Code, Claude API, MCP.\n\n### Requirements\n\nRequired:\n- 4+ years of server-side Kotlin or Java in production, with Kotlin in recent work (not Android).\n- A real-time or streaming system you built and ran in production: the data rates, the latency target, what broke and how you fixed it.\n- Deep coroutines/Flow or WebFlux/Reactor, including backpressure and concurrency bugs you have hunted down.\n- Daily, ambitious use of AI coding agents, with a setup you can show us (rules files, custom agents or skills, MCP servers, hooks, eval loops).\n- LLM engineering you have shipped: tools or MCP servers, evals you designed, and what makes agents fail.\n- A high bar on code quality: you can explain every line you ship and reject AI output that is wrong, bloated or untested.\n- Clear written English and an async-first working style.\n\nNice to have:\n- Market data experience.\n- PostgreSQL, Docker/Kubernetes on AWS, Gradle build work.\n\n### Technologies\n\nKotlin, Java, Spring, PostgreSQL, MongoDB, Docker, Kubernetes, AWS, Grafana, Prometheus, Event-Driven architecture\n\n### Benefits\n\nFully remote, paid in USD. Small team, high ownership, and real AI tooling budget. Our interviews use your own AI tools, and the work sample is paid.\n\n### Salary range\n\n_Not disclosed: tell us your expected annual compensation in USD in the application._\n\n### Level\n\nSenior\n\n### Contract type\n\nContractor\n\n### Work model\n\nRemote\n\n### Location\n\nRemote, Latin America (must overlap 9:00 to 15:00 ET)\n\n### Valid until\n\n_No response_\n\n### How to apply\n\nApply here (about 15 minutes): https://docs.google.com/forms/d/e/1FAIpQLSdsUiQdfFpgbjETSiztUtimrrbMLNM6SWHsnj74hxK2Q9vKug/viewform?usp=pp_url&entry.619303473=gh-backendbr\n\n### Confirmations\n\n- [X] This issue contains a single job opening.\n- [X] The job is backend (or fullstack with a backend focus).\n- [X] This is not an AI training, data annotation or model evaluation gig.\n\nSource and license notices\n\nSource: backend-br/vagas\nOriginal posting: https://github.com/backend-br/vagas/issues/12506\nLicense: MIT — https://github.com/backend-br/vagas/blob/2f2261a3ade80734f267353adfe45ac82fe4979c/LICENSE\nMIT License\n\nCopyright (c) 2017-2026 Back-End Brasil\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.",
+      "excerpt": "### About the company Scanz is a real-time stock scanner and trader analytics platform for active traders (day traders). Founded in 2004, it is used by 40,000+ traders to identify, plan and make their trades. We are a...",
+      "issueState": "open",
+      "contentHash": "8b47cc72022964b8e45ad6b211b77e8dd9b26f40473130e112d29e6f3bceaa54",
+      "repository": "backend-br/vagas",
+      "repositoryUrl": "https://github.com/backend-br/vagas",
+      "region": "South America",
+      "country": "Brazil",
+      "sourceLocation": {
+        "country": "Brazil",
+        "countryCode": "BR",
+        "region": "South America"
+      },
+      "tags": [
+        "aws",
+        "docker",
+        "java",
+        "kubernetes",
+        "mongodb",
+        "postgresql",
+        "remoto",
+        "sênior"
+      ],
+      "sourceTags": [
+        "aws",
+        "docker",
+        "java",
+        "kubernetes",
+        "mongodb",
+        "postgresql",
+        "remoto",
+        "sênior"
+      ],
+      "author": {
+        "id": "tomscanz",
+        "name": "tomscanz",
+        "handle": "tomscanz",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/215199682?v=4"
+      },
+      "community": {
+        "id": "backend-br",
+        "name": "backend-br",
+        "avatarUrl": "https://github.com/backend-br.png?size=80",
+        "repository": "backend-br/vagas",
+        "url": "https://github.com/backend-br/vagas"
+      },
+      "createdAt": "2026-12-08T14:43:41Z",
+      "updatedAt": "2026-12-08T14:44:18Z",
+      "url": "https://github.com/backend-br/vagas/issues/12506",
+      "sourceType": "github-issue",
+      "jobLocation": {
+        "workModel": "remote",
+        "remoteScope": "unspecified",
+        "displayText": "Remote",
+        "confidence": "explicit"
+      },
+      "taxonomy": {
+        "areas": [
+          "backend",
+          "data-ai",
+          "fullstack",
+          "mobile"
+        ],
+        "technologies": [
+          "aws",
+          "docker",
+          "java",
+          "kotlin",
+          "kubernetes",
+          "mongodb",
+          "postgres",
+          "spring"
+        ],
+        "seniority": [
+          "senior"
+        ],
+        "employmentTypes": [
+          "contractor",
+          "full-time"
+        ],
+        "workModels": [
+          "remote"
+        ],
+        "languages": [
+          "en"
+        ]
+      },
+      "dataProvenance": {
+        "location": "unknown",
+        "salary": "unknown",
+        "seniority": "inferred",
+        "workModel": "declared"
+      },
+      "contentLicenses": [
+        {
+          "repository": "backend-br/vagas",
+          "spdx": "MIT",
+          "licenseUrl": "https://github.com/backend-br/vagas/blob/2f2261a3ade80734f267353adfe45ac82fe4979c/LICENSE",
+          "readmeUrl": "https://github.com/backend-br/vagas/blob/main/README.md",
+          "reviewedAt": "2026-11-23",
+          "basis": "MIT repository notice and explicit README licensing, assessed with GitHub Terms D.6; not universal employer authorization.",
+          "notice": "MIT License\n\nCopyright (c) 2017-2026 Back-End Brasil\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+        }
+      ],
+      "sources": [
+        {
+          "id": "gh_ac93856e028af56340ad6b7b",
+          "sourceId": "backend-br/vagas#12506",
+          "repository": "backend-br/vagas",
+          "repositoryUrl": "https://github.com/backend-br/vagas",
+          "url": "https://github.com/backend-br/vagas/issues/12506",
+          "createdAt": "2026-12-08T14:43:41Z",
+          "updatedAt": "2026-12-08T14:44:18Z",
+          "community": {
+            "id": "backend-br",
+            "name": "backend-br",
+            "avatarUrl": "https://github.com/backend-br.png?size=80",
+            "repository": "backend-br/vagas",
+            "url": "https://github.com/backend-br/vagas"
+          }
+        }
+      ],
+      "deduplication": {
+        "sourceCount": 1
+      },
+      "freshness": {
+        "ageDays": 0,
+        "publishedAt": "2026-12-08T14:43:41Z",
+        "status": "fresh"
+      }
+    },
     "gh_acce6ccff5c1d76360556386": {
       "id": "gh_acce6ccff5c1d76360556386",
       "sourceId": "VagasBR/desenvolvedores#5",

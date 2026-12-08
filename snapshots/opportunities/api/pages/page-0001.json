@@ -1,9 +1,10 @@
 {
-  "generatedAt": "2026-12-08T05:59:44.109Z",
+  "generatedAt": "2026-12-08T17:53:41.114Z",
   "page": 1,
   "pageSize": 20,
   "nextPage": "api/pages/page-0002.json",
   "ids": [
+    "gh_ac93856e028af56340ad6b7b",
     "gh_4a10c43822091970d6cab112",
     "gh_9aa8b24b67b154afafb3459b",
     "gh_e5defff224f68d3efc4ccbde",
@@ -22,10 +23,144 @@
     "gh_2f70a6283bee228fdc072988",
     "gh_03e726cf5392a612dc1d5a58",
     "gh_515d7b3354e1b4d68735ca73",
-    "gh_adc1c777e4f9cf6aec97e6b6",
-    "gh_7a1d13997c98f75438525af5"
+    "gh_adc1c777e4f9cf6aec97e6b6"
   ],
   "items": [
+    {
+      "id": "gh_ac93856e028af56340ad6b7b",
+      "sourceId": "backend-br/vagas#12506",
+      "title": "[Remote] Senior Backend Engineer (Kotlin): Real-Time Market Data, AI-Native - Scanz",
+      "description": "### About the company\n\nScanz is a real-time stock scanner and trader analytics platform for active traders (day traders). Founded in 2004, it is used by 40,000+ traders to identify, plan and make their trades. We are a small, fully remote team across North America, South America, Europe and Australia. This hire joins the backend team and owns our real-time market data pipeline.\n\n### Company website\n\nhttps://scanz.com\n\n### Job description\n\nTwo things:\n\n**1. The real-time market data pipeline**\n- Build and maintain the pipeline from the market data feed to the trader's screen: ingest, normalise, compute the metrics behind every scan, and push results out live (every quote and trade for the US market, turned into numbers traders act on within a second).\n- Keep it fast and correct when volume spikes 10x at the market open: ordering, backpressure, gaps, halts, late data, recovery.\n- Make it provable: replay recorded market days, load tests, and the latency and correctness numbers we watch in Grafana.\n- Own incidents during market hours, end to end.\n\n**2. AI engineering, everywhere**\n- Do your daily work through coding agents (Claude Code or similar), and keep raising what you hand them: larger changes, test generation, replay analysis, incident triage.\n- Build the AI tooling around the pipeline: agents that watch it and explain anomalies, MCP servers that give models safe access to market data, evals that catch a regression before traders do.\n- Work on the backend of our AI features (the in-app assistant's tools and data, model routing, cost).\n- Share what works: your rules files, agents and skills become the team's.\n\nWe don't ship AI slop: you own every line that goes out, whoever typed it.\n\nHours: full time, overlapping US market hours (9:00 to 15:00 New York time, ET) every trading day.\n\nStack: Kotlin, Java, Spring WebFlux, Kotlin Coroutines, RSocket, PostgreSQL (R2DBC, jOOQ), MongoDB, JUnit, Testcontainers, Gradle, AWS, Docker, Kubernetes, Prometheus, Grafana, Loki, Claude Code, Claude API, MCP.\n\n### Requirements\n\nRequired:\n- 4+ years of server-side Kotlin or Java in production, with Kotlin in recent work (not Android).\n- A real-time or streaming system you built and ran in production: the data rates, the latency target, what broke and how you fixed it.\n- Deep coroutines/Flow or WebFlux/Reactor, including backpressure and concurrency bugs you have hunted down.\n- Daily, ambitious use of AI coding agents, with a setup you can show us (rules files, custom agents or skills, MCP servers, hooks, eval loops).\n- LLM engineering you have shipped: tools or MCP servers, evals you designed, and what makes agents fail.\n- A high bar on code quality: you can explain every line you ship and reject AI output that is wrong, bloated or untested.\n- Clear written English and an async-first working style.\n\nNice to have:\n- Market data experience.\n- PostgreSQL, Docker/Kubernetes on AWS, Gradle build work.\n\n### Technologies\n\nKotlin, Java, Spring, PostgreSQL, MongoDB, Docker, Kubernetes, AWS, Grafana, Prometheus, Event-Driven architecture\n\n### Benefits\n\nFully remote, paid in USD. Small team, high ownership, and real AI tooling budget. Our interviews use your own AI tools, and the work sample is paid.\n\n### Salary range\n\n_Not disclosed: tell us your expected annual compensation in USD in the application._\n\n### Level\n\nSenior\n\n### Contract type\n\nContractor\n\n### Work model\n\nRemote\n\n### Location\n\nRemote, Latin America (must overlap 9:00 to 15:00 ET)\n\n### Valid until\n\n_No response_\n\n### How to apply\n\nApply here (about 15 minutes): https://docs.google.com/forms/d/e/1FAIpQLSdsUiQdfFpgbjETSiztUtimrrbMLNM6SWHsnj74hxK2Q9vKug/viewform?usp=pp_url&entry.619303473=gh-backendbr\n\n### Confirmations\n\n- [X] This issue contains a single job opening.\n- [X] The job is backend (or fullstack with a backend focus).\n- [X] This is not an AI training, data annotation or model evaluation gig.\n\nSource and license notices\n\nSource: backend-br/vagas\nOriginal posting: https://github.com/backend-br/vagas/issues/12506\nLicense: MIT — https://github.com/backend-br/vagas/blob/2f2261a3ade80734f267353adfe45ac82fe4979c/LICENSE\nMIT License\n\nCopyright (c) 2017-2026 Back-End Brasil\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.",
+      "excerpt": "### About the company Scanz is a real-time stock scanner and trader analytics platform for active traders (day traders). Founded in 2004, it is used by 40,000+ traders to identify, plan and make their trades. We are a...",
+      "issueState": "open",
+      "contentHash": "8b47cc72022964b8e45ad6b211b77e8dd9b26f40473130e112d29e6f3bceaa54",
+      "repository": "backend-br/vagas",
+      "repositoryUrl": "https://github.com/backend-br/vagas",
+      "region": "South America",
+      "country": "Brazil",
+      "sourceLocation": {
+        "country": "Brazil",
+        "countryCode": "BR",
+        "region": "South America"
+      },
+      "tags": [
+        "aws",
+        "docker",
+        "java",
+        "kubernetes",
+        "mongodb",
+        "postgresql",
+        "remoto",
+        "sênior"
+      ],
+      "sourceTags": [
+        "aws",
+        "docker",
+        "java",
+        "kubernetes",
+        "mongodb",
+        "postgresql",
+        "remoto",
+        "sênior"
+      ],
+      "author": {
+        "id": "tomscanz",
+        "name": "tomscanz",
+        "handle": "tomscanz",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/215199682?v=4"
+      },
+      "community": {
+        "id": "backend-br",
+        "name": "backend-br",
+        "avatarUrl": "https://github.com/backend-br.png?size=80",
+        "repository": "backend-br/vagas",
+        "url": "https://github.com/backend-br/vagas"
+      },
+      "createdAt": "2026-12-08T14:43:41Z",
+      "updatedAt": "2026-12-08T14:44:18Z",
+      "url": "https://github.com/backend-br/vagas/issues/12506",
+      "sourceType": "github-issue",
+      "jobLocation": {
+        "workModel": "remote",
+        "remoteScope": "unspecified",
+        "displayText": "Remote",
+        "confidence": "explicit"
+      },
+      "taxonomy": {
+        "areas": [
+          "backend",
+          "data-ai",
+          "fullstack",
+          "mobile"
+        ],
+        "technologies": [
+          "aws",
+          "docker",
+          "java",
+          "kotlin",
+          "kubernetes",
+          "mongodb",
+          "postgres",
+          "spring"
+        ],
+        "seniority": [
+          "senior"
+        ],
+        "employmentTypes": [
+          "contractor",
+          "full-time"
+        ],
+        "workModels": [
+          "remote"
+        ],
+        "languages": [
+          "en"
+        ]
+      },
+      "dataProvenance": {
+        "location": "unknown",
+        "salary": "unknown",
+        "seniority": "inferred",
+        "workModel": "declared"
+      },
+      "contentLicenses": [
+        {
+          "repository": "backend-br/vagas",
+          "spdx": "MIT",
+          "licenseUrl": "https://github.com/backend-br/vagas/blob/2f2261a3ade80734f267353adfe45ac82fe4979c/LICENSE",
+          "readmeUrl": "https://github.com/backend-br/vagas/blob/main/README.md",
+          "reviewedAt": "2026-11-23",
+          "basis": "MIT repository notice and explicit README licensing, assessed with GitHub Terms D.6; not universal employer authorization.",
+          "notice": "MIT License\n\nCopyright (c) 2017-2026 Back-End Brasil\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+        }
+      ],
+      "sources": [
+        {
+          "id": "gh_ac93856e028af56340ad6b7b",
+          "sourceId": "backend-br/vagas#12506",
+          "repository": "backend-br/vagas",
+          "repositoryUrl": "https://github.com/backend-br/vagas",
+          "url": "https://github.com/backend-br/vagas/issues/12506",
+          "createdAt": "2026-12-08T14:43:41Z",
+          "updatedAt": "2026-12-08T14:44:18Z",
+          "community": {
+            "id": "backend-br",
+            "name": "backend-br",
+            "avatarUrl": "https://github.com/backend-br.png?size=80",
+            "repository": "backend-br/vagas",
+            "url": "https://github.com/backend-br/vagas"
+          }
+        }
+      ],
+      "deduplication": {
+        "sourceCount": 1
+      },
+      "freshness": {
+        "ageDays": 0,
+        "publishedAt": "2026-12-08T14:43:41Z",
+        "status": "fresh"
+      }
+    },
     {
       "id": "gh_4a10c43822091970d6cab112",
       "sourceId": "phpdevbr/vagas#1336",
@@ -143,7 +278,7 @@
         "sourceCount": 1
       },
       "freshness": {
-        "ageDays": 0,
+        "ageDays": 1,
         "publishedAt": "2026-12-07T15:14:26Z",
         "status": "fresh"
       }
@@ -257,7 +392,7 @@
         "sourceCount": 1
       },
       "freshness": {
-        "ageDays": 3,
+        "ageDays": 4,
         "publishedAt": "2026-12-04T13:33:46Z",
         "status": "fresh"
       }
@@ -531,7 +666,7 @@
         "sourceCount": 1
       },
       "freshness": {
-        "ageDays": 5,
+        "ageDays": 6,
         "publishedAt": "2026-12-02T14:44:41Z",
         "status": "fresh"
       }
@@ -540,7 +675,7 @@
       "id": "gh_d456ff7ab79443f5df5d1d24",
       "sourceId": "frontendbr/vagas#8578",
       "title": "[Valinhos/SP] Desenvolvedor(a) Full-stack .NET + React Sênior na Hause Tech",
-      "description": "## Nossa empresa\n\nA **Hause Tech** desenvolve aplicações para grandes empresas: ERP, WMS, TMS, meios de pagamento e outros sistemas de gestão. Estamos buscando uma pessoa sênior para construir soluções completas com a gente.\n\n## Descrição da vaga\n\nBuscamos um(a) Desenvolvedor(a) Full-stack Sênior para atuar na construção e evolução de produtos corporativos de missão crítica, participando desde a arquitetura e desenvolvimento até testes, documentação e sustentação em produção.\n\n### O que você vai fazer:\n- Desenvolver funcionalidades de ponta a ponta, do backend à tela\n- Escrever testes e documentação junto com o código\n- Investigar e corrigir defeitos a partir de logs e do banco de dados\n\n## Local\n\nPresencial em Valinhos/SP\n\n## Requisitos\n\n**Obrigatórios:**\n- Backend: C# e .NET (ASP.NET Core) em produção, APIs REST e injeção de dependência\n- Arquitetura: Clean Architecture, DDD e CQRS (MediatR)\n- Banco de dados: EF Core (modelagem, migrations e consultas eficientes) e PostgreSQL\n- Frontend: React e TypeScript, consumo de API e formulários com validação\n- Testes: unitários, de integração e ponta a ponta (xUnit, Vitest ou Playwright)\n- Git: commits pequenos, revisão de código e trabalho por branch\n- Leitura de documentação técnica em inglês\n- Boa escrita em português, para documentação e manual do usuário\n\n**Diferenciais:**\n- Flutter ou outra experiência em desenvolvimento mobile\n- Experiência com documentos fiscais eletrônicos (NF-e, CT-e e MDF-e)\n- Vivência com ERP, logística (WMS, TMS) e meios de pagamento\n- Sistemas multi-tenant e autenticação com Keycloak ou OAuth 2.0\n- Logs estruturados e observabilidade (Serilog, OpenTelemetry)\n- Uso de agentes de IA para código (Claude Code, Codex)\n\n## Contratação\n\n- **Modalidade:** PJ\n- **Remuneração:** A combinar (enviar pretensão salarial)\n\n## Como se candidatar\n\nEnvie seu currículo e pretensão salarial para **diogo.mac@hausetech.com** ou entre em contato pelo WhatsApp **(19) 99188-2943** com o assunto: `Vaga Full-stack .NET + React Sênior`.\n\n## Labels\n\n<!-- Deixe esta seção caso o template peça, ou adicione as labels na barra lateral direita se você tiver permissão -->\n- Alocação: Presencial\n- Regime: PJ\n- Nível: Sênior\n\nSource and license notices\n\nSource: frontendbr/vagas\nOriginal posting: https://github.com/frontendbr/vagas/issues/8578\nLicense: MIT — https://github.com/frontendbr/vagas/blob/545a6dc7383f868c04f0f1eb158a628033179147/LICENSE\nThe MIT License (MIT)\n\nCopyright (c) 2016 frontendbr\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\nSource: backend-br/vagas\nOriginal posting: https://github.com/backend-br/vagas/issues/12504\nLicense: MIT — https://github.com/backend-br/vagas/blob/2f2261a3ade80734f267353adfe45ac82fe4979c/LICENSE\nMIT License\n\nCopyright (c) 2017-2026 Back-End Brasil\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\nSource: dotnetdevbr/vagas\nOriginal posting: https://github.com/dotnetdevbr/vagas/issues/1085\nLicense: MIT — https://github.com/dotnetdevbr/vagas/blob/75c1a77929dbe9dc7acc8119cee9c285b1052bc9/LICENSE\nMIT License\n\nCopyright (c) 2020 .NET Dev Brasil\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.",
+      "description": "## Nossa empresa\n\nA **Hause Tech** desenvolve aplicações para grandes empresas: ERP, WMS, TMS, meios de pagamento e outros sistemas de gestão. Estamos buscando uma pessoa sênior para construir soluções completas com a gente.\n\n## Descrição da vaga\n\nBuscamos um(a) Desenvolvedor(a) Full-stack Sênior para atuar na construção e evolução de produtos corporativos de missão crítica, participando desde a arquitetura e desenvolvimento até testes, documentação e sustentação em produção.\n\n### O que você vai fazer:\n- Desenvolver funcionalidades de ponta a ponta, do backend à tela\n- Escrever testes e documentação junto com o código\n- Investigar e corrigir defeitos a partir de logs e do banco de dados\n\n## Local\n\nPresencial em Valinhos/SP\n\n## Requisitos\n\n**Obrigatórios:**\n- Backend: C# e .NET (ASP.NET Core) em produção, APIs REST e injeção de dependência\n- Arquitetura: Clean Architecture, DDD e CQRS (MediatR)\n- Banco de dados: EF Core (modelagem, migrations e consultas eficientes) e PostgreSQL\n- Frontend: React e TypeScript, consumo de API e formulários com validação\n- Testes: unitários, de integração e ponta a ponta (xUnit, Vitest ou Playwright)\n- Git: commits pequenos, revisão de código e trabalho por branch\n- Leitura de documentação técnica em inglês\n- Boa escrita em português, para documentação e manual do usuário\n\n**Diferenciais:**\n- Flutter ou outra experiência em desenvolvimento mobile\n- Experiência com documentos fiscais eletrônicos (NF-e, CT-e e MDF-e)\n- Vivência com ERP, logística (WMS, TMS) e meios de pagamento\n- Sistemas multi-tenant e autenticação com Keycloak ou OAuth 2.0\n- Logs estruturados e observabilidade (Serilog, OpenTelemetry)\n- Uso de agentes de IA para código (Claude Code, Codex)\n\n## Contratação\n\n- **Modalidade:** PJ\n- **Remuneração:** A combinar (enviar pretensão salarial)\n\n## Como se candidatar\n\nEnvie seu currículo e pretensão salarial para **diogo.mac@hausetech.com** ou entre em contato pelo WhatsApp **(19) 99188-2943** com o assunto: `Vaga Full-stack .NET + React Sênior`.\n\n## Labels\n\n<!-- Deixe esta seção caso o template peça, ou adicione as labels na barra lateral direita se você tiver permissão -->\n- Alocação: Presencial\n- Regime: PJ\n- Nível: Sênior\n\nSource and license notices\n\nSource: frontendbr/vagas\nOriginal posting: https://github.com/frontendbr/vagas/issues/8578\nLicense: MIT — https://github.com/frontendbr/vagas/blob/545a6dc7383f868c04f0f1eb158a628033179147/LICENSE\nThe MIT License (MIT)\n\nCopyright (c) 2016 frontendbr\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\nSource: dotnetdevbr/vagas\nOriginal posting: https://github.com/dotnetdevbr/vagas/issues/1085\nLicense: MIT — https://github.com/dotnetdevbr/vagas/blob/75c1a77929dbe9dc7acc8119cee9c285b1052bc9/LICENSE\nMIT License\n\nCopyright (c) 2020 .NET Dev Brasil\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.",
       "excerpt": "## Nossa empresa A **Hause Tech** desenvolve aplicações para grandes empresas: ERP, WMS, TMS, meios de pagamento e outros sistemas de gestão. Estamos buscando uma pessoa sênior para construir soluções completas com a ...",
       "issueState": "open",
       "contentHash": "9a01f3ae4e1a7a4694dd8af68439085a3c37d6555b82263d4535e7d064003b1d",
@@ -554,24 +689,14 @@
         "region": "South America"
       },
       "tags": [
-        ".net",
-        "git",
         "pj",
-        "postgresql",
         "presencial",
-        "sênior",
-        "testes automatizados",
-        "typescript"
+        "sênior"
       ],
       "sourceTags": [
-        ".net",
-        "git",
         "pj",
-        "postgresql",
         "presencial",
-        "sênior",
-        "testes automatizados",
-        "typescript"
+        "sênior"
       ],
       "author": {
         "id": "dimaccord-jpg",
@@ -588,7 +713,7 @@
       },
       "companyName": "Hause Tech",
       "createdAt": "2026-12-01T14:39:16Z",
-      "updatedAt": "2026-12-03T12:14:45Z",
+      "updatedAt": "2026-12-02T01:15:05Z",
       "url": "https://github.com/frontendbr/vagas/issues/8578",
       "sourceType": "github-issue",
       "jobLocation": {
@@ -648,15 +773,6 @@
           "notice": "The MIT License (MIT)\n\nCopyright (c) 2016 frontendbr\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
         },
         {
-          "repository": "backend-br/vagas",
-          "spdx": "MIT",
-          "licenseUrl": "https://github.com/backend-br/vagas/blob/2f2261a3ade80734f267353adfe45ac82fe4979c/LICENSE",
-          "readmeUrl": "https://github.com/backend-br/vagas/blob/main/README.md",
-          "reviewedAt": "2026-11-23",
-          "basis": "MIT repository notice and explicit README licensing, assessed with GitHub Terms D.6; not universal employer authorization.",
-          "notice": "MIT License\n\nCopyright (c) 2017-2026 Back-End Brasil\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
-        },
-        {
           "repository": "dotnetdevbr/vagas",
           "spdx": "MIT",
           "licenseUrl": "https://github.com/dotnetdevbr/vagas/blob/75c1a77929dbe9dc7acc8119cee9c285b1052bc9/LICENSE",
@@ -684,22 +800,6 @@
           }
         },
         {
-          "id": "gh_e73d677b9bf0e5f97a0e2a6a",
-          "sourceId": "backend-br/vagas#12504",
-          "repository": "backend-br/vagas",
-          "repositoryUrl": "https://github.com/backend-br/vagas",
-          "url": "https://github.com/backend-br/vagas/issues/12504",
-          "createdAt": "2026-12-01T14:44:53Z",
-          "updatedAt": "2026-12-03T12:14:45Z",
-          "community": {
-            "id": "backend-br",
-            "name": "backend-br",
-            "avatarUrl": "https://github.com/backend-br.png?size=80",
-            "repository": "backend-br/vagas",
-            "url": "https://github.com/backend-br/vagas"
-          }
-        },
-        {
           "id": "gh_9ce2fcb8cb052119cc877a04",
           "sourceId": "dotnetdevbr/vagas#1085",
           "repository": "dotnetdevbr/vagas",
@@ -717,10 +817,10 @@
         }
       ],
       "deduplication": {
-        "sourceCount": 3
+        "sourceCount": 2
       },
       "freshness": {
-        "ageDays": 6,
+        "ageDays": 7,
         "publishedAt": "2026-12-01T14:39:16Z",
         "status": "fresh"
       }
@@ -1107,7 +1207,7 @@
         "sourceCount": 1
       },
       "freshness": {
-        "ageDays": 8,
+        "ageDays": 9,
         "publishedAt": "2026-11-29T14:46:19Z",
         "status": "fresh"
       }
@@ -1974,7 +2074,7 @@
         "sourceCount": 1
       },
       "freshness": {
-        "ageDays": 19,
+        "ageDays": 20,
         "publishedAt": "2026-11-18T13:25:35Z",
         "status": "fresh"
       }
@@ -2480,133 +2580,8 @@
         "sourceCount": 1
       },
       "freshness": {
-        "ageDays": 20,
+        "ageDays": 21,
         "publishedAt": "2026-11-17T13:21:59Z",
-        "status": "fresh"
-      }
-    },
-    {
-      "id": "gh_7a1d13997c98f75438525af5",
-      "sourceId": "backend-pt/vagas#165",
-      "title": "Tech Lead RM Educacional | Remoto",
-      "description": "### Nossa empresa\n\nEmpresa que desenvolve integrações nativas para o TOTVS RM Educacional. \n\n### Descrição da vaga\n\nDefinir a arquitetura técnica dos produtos;\nLiderar tecnicamente as equipes de Desenvolvimento e QA;\nPlanejar, organizar e acompanhar as demandas de desenvolvimento;\nAtuar na reformulação de produtos existentes e na criação de novas soluções;\nOrganizar estimativas de esforço e orçamentos para customizações;\nIdentificar e mitigar riscos técnicos;\nRealizar revisão de código e validação das entregas;\nPadronizar processos e boas práticas de desenvolvimento.\n\n### Local\n\nRemoto\n\n### Requisitos\n\n#### Obrigatórios:\n- Ensino Superior em Ciência da computação ou páreas correlata;\n- Experiência como Tech Lead;\n- Conhecimento das linguagens Angular e C#.\n### Desejáveis:\n- Experiência com TOTVS RM\n- Vivência na liderança de equipes de Desenvolvimento e QA;\n\n### Diferenciais:\n- Experiência com TOTVS RM Educacional.\n\n\n### Benefícios\n\nA combinar\n\n### Contratação\n\nPJ a combinar\n\n### Como se candidatar\n\nFavor encaminhar o currículo para karolyne.pralon@rhopen.com.br\n\n### Tempo médio de feedbacks\n\n_No response_\n\n### Keywords\n\n_No response_\n\n### Alocação\n\n- [ ] Alocado\n- [x] Remoto\n- [ ] Presencial\n- [ ] Híbrido\n\n### Regime\n\n- [x] Contrato\n- [ ] Freela\n- [ ] RV\n\n### Nível\n\n- [ ] Júnior\n- [x] Pleno\n- [x] Sênior\n- [ ] Especialista\n\n### Período\n\n- [x] Full time\n- [ ] Part Time\n- [ ] Projeto\n\n### Remuneração\n\nNone\n\nSource and license notices\n\nSource: backend-pt/vagas\nOriginal posting: https://github.com/backend-pt/vagas/issues/165\nLicense: MIT — https://github.com/backend-pt/vagas/blob/545a6dc7383f868c04f0f1eb158a628033179147/LICENSE\nThe MIT License (MIT)\n\nCopyright (c) 2016 frontendbr\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.",
-      "excerpt": "### Nossa empresa Empresa que desenvolve integrações nativas para o TOTVS RM Educacional. ### Descrição da vaga Definir a arquitetura técnica dos produtos; Liderar tecnicamente as equipes de Desenvolvimento e QA; Plan...",
-      "issueState": "open",
-      "contentHash": "f8531061460242bb2000aecd4fa1d6e6cd07c9d5e79b2523b1e778b6abbf9752",
-      "repository": "backend-pt/vagas",
-      "repositoryUrl": "https://github.com/backend-pt/vagas",
-      "region": "Europe",
-      "country": "Portugal",
-      "sourceLocation": {
-        "country": "Portugal",
-        "countryCode": "PT",
-        "region": "Europe"
-      },
-      "tags": [
-        "contrato",
-        "full time",
-        "pleno",
-        "remoto",
-        "sênior"
-      ],
-      "sourceTags": [
-        "contrato",
-        "full time",
-        "pleno",
-        "remoto",
-        "sênior"
-      ],
-      "author": {
-        "id": "karolynepralon",
-        "name": "karolynepralon",
-        "handle": "karolynepralon",
-        "avatarUrl": "https://avatars.githubusercontent.com/u/354592564?v=4"
-      },
-      "community": {
-        "id": "backend-pt",
-        "name": "backend-pt",
-        "avatarUrl": "https://github.com/backend-pt.png?size=80",
-        "repository": "backend-pt/vagas",
-        "url": "https://github.com/backend-pt/vagas"
-      },
-      "createdAt": "2026-11-09T19:22:03Z",
-      "updatedAt": "2026-11-10T12:51:52Z",
-      "url": "https://github.com/backend-pt/vagas/issues/165",
-      "sourceType": "github-issue",
-      "jobLocation": {
-        "workModel": "remote",
-        "remoteScope": "unspecified",
-        "displayText": "Remote",
-        "confidence": "explicit"
-      },
-      "taxonomy": {
-        "areas": [
-          "leadership",
-          "qa"
-        ],
-        "technologies": [
-          "angular",
-          "csharp"
-        ],
-        "seniority": [
-          "junior",
-          "lead",
-          "mid",
-          "senior"
-        ],
-        "employmentTypes": [
-          "contractor",
-          "full-time",
-          "part-time"
-        ],
-        "workModels": [
-          "hybrid",
-          "on-site",
-          "remote"
-        ],
-        "languages": []
-      },
-      "dataProvenance": {
-        "location": "unknown",
-        "salary": "unknown",
-        "seniority": "inferred",
-        "workModel": "declared"
-      },
-      "contentLicenses": [
-        {
-          "repository": "backend-pt/vagas",
-          "spdx": "MIT",
-          "licenseUrl": "https://github.com/backend-pt/vagas/blob/545a6dc7383f868c04f0f1eb158a628033179147/LICENSE",
-          "readmeUrl": "https://github.com/backend-pt/vagas/blob/main/README.md",
-          "reviewedAt": "2026-11-23",
-          "basis": "MIT repository notice and explicit README licensing, assessed with GitHub Terms D.6; not universal employer authorization.",
-          "notice": "The MIT License (MIT)\n\nCopyright (c) 2016 frontendbr\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
-        }
-      ],
-      "sources": [
-        {
-          "id": "gh_7a1d13997c98f75438525af5",
-          "sourceId": "backend-pt/vagas#165",
-          "repository": "backend-pt/vagas",
-          "repositoryUrl": "https://github.com/backend-pt/vagas",
-          "url": "https://github.com/backend-pt/vagas/issues/165",
-          "createdAt": "2026-11-09T19:22:03Z",
-          "updatedAt": "2026-11-10T12:51:52Z",
-          "community": {
-            "id": "backend-pt",
-            "name": "backend-pt",
-            "avatarUrl": "https://github.com/backend-pt.png?size=80",
-            "repository": "backend-pt/vagas",
-            "url": "https://github.com/backend-pt/vagas"
-          }
-        }
-      ],
-      "deduplication": {
-        "sourceCount": 1
-      },
-      "freshness": {
-        "ageDays": 28,
-        "publishedAt": "2026-11-09T19:22:03Z",
         "status": "fresh"
       }
     }
