@@ -1,0 +1,67 @@
+name: Notify listing withdrawals
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - src/modules/catalog/repositories.json
+      - snapshots/opportunities/countries/br/**
+      - snapshots/opportunities/countries/pt/**
+      - snapshots/opportunities/api/aliases.json
+      - snapshots/opportunities/api/job-ids.json
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    if: >-
+      github.repository == 'openings-dev/data-pipeline' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event_name == 'push' && !github.event.deleted && !github.event.created))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: production
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
+
+      - name: Validate snapshot and prepare event
+        id: event
+        shell: bash
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          # A manual run compares the commit to itself for a no-op simulation.
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then BEFORE="$GITHUB_SHA"; fi
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ && "$BEFORE" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$BEFORE" != 0000000000000000000000000000000000000000 ]]
+          [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          hash=$(jq -er '.dataHash' snapshots/opportunities/api/manifest.json)
+          [[ "$hash" =~ ^[0-9a-f]{64}$ ]]
+          payload=$(jq -cn --arg sha "$GITHUB_SHA" --arg before "$BEFORE" --arg hash "$hash" '{
+            event_type: "openings_source_removed_v1",
+            client_payload: {
+              schema_version: 1,
+              source_repository: "openings-dev/data-pipeline",
+              source_commit: $sha, previous_commit: $before,
+              data_hash: $hash, event_id: ("openings:data:" + $sha)
+            }
+          }')
+          printf 'payload=%s\n' "$payload" >> "$GITHUB_OUTPUT"
+
+      - name: Notify social publisher
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.SOCIAL_PUBLISHER_DISPATCH_TOKEN }}
+          PAYLOAD: ${{ steps.event.outputs.payload }}
+        run: |
+          set -euo pipefail
+          if ! gh api --method POST repos/openings-dev/social-publisher/dispatches --input - <<< "$PAYLOAD" >/dev/null 2>&1; then
+            echo "::error::Withdrawal notification failed. Re-run this job to retry."
+            exit 1
+          fi
