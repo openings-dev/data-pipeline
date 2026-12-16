@@ -108,3 +108,85 @@ test("errors, timeouts, non-authoritative 200 on shorteners and quota exhaustion
   assert.equal((await decision(short, verifier)).holdReason, "ambiguous");
   assert.equal(count, 1);
 });
+
+test("explicit closure markers suspend an open issue without converting it to a closed issue", async () => {
+  let requests = 0;
+  const verifier = check(async () => { requests++; return { status: 200 }; });
+  for (const edit of [
+    { title: "[VAGA ENCERRADA] Backend developer" },
+    { title: "Remote developer (closed)" },
+    { title: "Designer — vagas preenchidas" },
+    { description: "### Inscrições encerradas!\nApply: " + final },
+    { description: "Apply: " + final + "\n**Status:** Applications closed." },
+    { description: "We are no longer accepting applications." },
+    { labels: [{ name: "Vaga fechada" }] },
+  ]) {
+    const input = { ...job, ...edit };
+    assert.deepEqual(await assessListing(input, { now, policy, verifier }),
+      { publicationHold: true, holdReason: "unavailable" });
+    assert.equal(input.issueState, "open");
+  }
+  assert.equal(requests, 0);
+  for (const text of ["The office is closed on Sundays.", "Experience with closed source software.",
+    "Do not apply if the position is closed.", "Nossa última vaga foi encerrada.", "Applications close next week."]) {
+    assert.deepEqual(await decision(text, verifier), {});
+  }
+  assert.deepEqual(await decision("Apply: " + final, verifier), { applicationHash: applicationHashForUrl(final) });
+});
+
+test("a redirect to a closed notice, generic board, sign-in or missing destination never validates a job", async () => {
+  for (const [location, holdReason] of [
+    ["/job-not-found", "unavailable"], ["/vagas/vaga-encerrada", "unavailable"],
+    ["/jobs/12345/expired", "unavailable"], ["/jobs/12345?job_status=closed", "unavailable"],
+    ["/", "ambiguous"], ["/jobs", "ambiguous"], ["/en/jobs/search", "ambiguous"],
+    ["/login", "ambiguous"], ["/jobs/12345/login", "ambiguous"], ["/jobs/12345/reset%2Dpassword", "ambiguous"],
+    ["/jobs/12345?job=one&job=two", "ambiguous"],
+  ]) {
+    const seen = [];
+    const verify = check(async url => {
+      seen.push(url.href);
+      return url.href === final ? { status: 302, location } : { status: 200 };
+    });
+    assert.deepEqual(await decision(final, verify), { publicationHold: true, holdReason }, location);
+    assert.deepEqual(seen, [final], location);
+  }
+  const verified = check(async url => url.href === final
+    ? { status: 301, location: "/jobs/12345-engineer?utm_source=github" } : { status: 200 });
+  assert.deepEqual(await decision(final, verified), {
+    applicationHash: applicationHashForUrl(final + "-engineer"),
+  });
+});
+
+test("a successful HEAD needs a meaningful status and cannot use arbitrary parameters", async () => {
+  for (const status of [202, 204, 205, 206, 300, 304, 401, 451]) {
+    assert.equal((await decision(final, check(async () => ({ status })))).holdReason, "ambiguous");
+  }
+  const seen = [];
+  const verify = check(async url => { seen.push(url.href); return { status: 200 }; });
+  assert.equal((await decision(final + "?job_id=user%40example.com", verify)).holdReason, "ambiguous");
+  assert.equal((await decision(final + "/%74oken/abc", verify)).holdReason, "ambiguous");
+  assert.equal((await decision(final + "/%252Fsecret", verify)).holdReason, "ambiguous");
+  assert.equal((await decision(final + "?gh_jid=12345&utm_medium=mail", verify)).holdReason, undefined);
+  assert.deepEqual(seen, [final + "?gh_jid=12345"]);
+});
+
+test("a service under rate limit is not retried during this scan, and other allowed hosts still work", async () => {
+  const sent = [];
+  const verify = check(async url => {
+    sent.push(url.hostname);
+    return { status: url.hostname === "careers.gupy.io" ? 429 : 200 };
+  });
+  for (const url of [final, final + "6"]) assert.equal((await decision(url, verify)).holdReason, "ambiguous");
+  assert.equal((await decision("https://jobs.lever.co/example/123", verify)).holdReason, undefined);
+  assert.deepEqual(sent, ["careers.gupy.io", "jobs.lever.co"]);
+});
+
+test("the probe budget cannot be overridden above its hard cap", async () => {
+  for (const budget of [-1, 101, Infinity, NaN, 1.5]) assert.throws(() => check(async () => ({}), { budget }));
+  let sent = 0;
+  const verify = check(async () => { sent++; return { status: 200 }; });
+  for (let i = 0; i < 100; i++) assert.equal((await decision(final + i, verify)).holdReason, undefined);
+  assert.equal((await decision(final + "extra", verify)).holdReason, "ambiguous");
+  assert.equal((await decision(final + 0, verify)).holdReason, undefined);
+  assert.equal(sent, 100);
+});

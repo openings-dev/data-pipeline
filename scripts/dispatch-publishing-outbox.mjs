@@ -12,9 +12,6 @@ const outboxPath = resolve(process.cwd(), "snapshots", "publishing", "outbox.jso
 const stored = await readJsonIfExists(outboxPath);
 const publications = stored?.publications ?? [];
 const send = createPublishingSender({ endpoint, clientId, secret });
-// Cap the migration burst and leave remaining work in the existing outbox.
-const limit = 25;
-const result = await dispatchPublishingOutbox(publications.slice(0, limit), send);
-result.remaining.push(...publications.slice(limit));
+const result = await dispatchPublishingOutbox(publications, send);
 await writeJsonIfChanged(outboxPath, { schemaVersion: 1, publications: result.remaining });
 console.log(`publishing-production: accepted=${result.accepted} pending=${result.remaining.length}`);

@@ -19,23 +19,24 @@ function isRateLimited(response) {
 }
 
 /**
- * @param {{url: URL; token: string; logger: ReturnType<import("../observability/logger.mjs").createLogger>; allowNotFound?: boolean}} options
+ * @param {{url: URL; token: string; logger: ReturnType<import("../observability/logger.mjs").createLogger>; allowNotFound?: boolean; fetcher?: typeof fetch}} options
  */
 export async function requestGitHubJson(options) {
-  const { url, token, logger, allowNotFound = false } = options;
+  const { url, token, logger, fetcher = fetch, allowNotFound = false } = options;
   const startedAt = Date.now();
-  const response = await fetch(url, {
+  const response = await fetcher(url, {
     headers: buildHeaders(token),
-    cache: "no-store",
+    cache: "no-store", redirect: "error", signal: AbortSignal.timeout(12000),
   });
+  const reserve = url.pathname === "/search/issues" ? 1 : 5;
+  const available = response.headers.get("x-ratelimit-remaining");
+  if (isRateLimited(response) || (available !== null && Number(available) < reserve)) {
+    throw RateLimitError.fromResponse(response);
+  }
 
   if (allowNotFound && (response.status === 404 || response.status === 451)) {
     logger.warn("github-resource-unavailable", { path: url.pathname, status: response.status });
     return null;
-  }
-
-  if (isRateLimited(response)) {
-    throw RateLimitError.fromResponse(response);
   }
 
   if (!response.ok) {

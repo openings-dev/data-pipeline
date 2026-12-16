@@ -15,15 +15,18 @@ concurrency:
 
 jobs:
   discover:
+    if: github.repository == 'openings-dev/data-pipeline' && github.ref == 'refs/heads/main' && github.event.repository.private == false
     runs-on: ubuntu-latest
     timeout-minutes: 45
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: "20"
 
@@ -51,19 +54,40 @@ jobs:
             echo "count=0" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          node -e 'const report=require(process.env.DISCOVERY_OUTPUT_DIR+"/report.json"); console.log(`status=${report.status}`); console.log(`count=${report.summary.qualifiedCandidates}`)' >> "$GITHUB_OUTPUT"
-          cat "$DISCOVERY_OUTPUT_DIR/report.md" >> "$GITHUB_STEP_SUMMARY"
+          node - >> "$GITHUB_OUTPUT" <<'JS'
+          const report = require(process.env.DISCOVERY_OUTPUT_DIR + "/report.json");
+          const count = report.summary.qualifiedCandidates;
+          if (!["partial", "complete"].includes(report.status) || !Number.isSafeInteger(count)) process.exit(1);
+          console.log("status=" + report.status);
+          console.log("count=" + count);
+          JS
+          report_size=$(du -sb "$DISCOVERY_OUTPUT_DIR" | cut -f1)
+          summary_size=$(stat -c %s "$DISCOVERY_OUTPUT_DIR/report.md")
+          if (( report_size <= 1048576 )); then
+            echo "artifact=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Discovery report exceeds the upload budget."
+          fi
+          if (( summary_size <= 60000 )); then
+            echo "share=true" >> "$GITHUB_OUTPUT"
+            cat "$DISCOVERY_OUTPUT_DIR/report.md" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning::Discovery summary exceeds the review inbox budget."
+          fi
 
       - name: Upload discovery report
-        if: always()
-        uses: actions/upload-artifact@v4
+        if: steps.report.outputs.artifact == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: community-discovery
-          path: ${{ runner.temp }}/community-discovery
+          retention-days: 1
+          path: |
+            ${{ runner.temp }}/community-discovery/report.json
+            ${{ runner.temp }}/community-discovery/report.md
           if-no-files-found: warn
 
       - name: Open review inbox
-        if: steps.report.outputs.status == 'complete' && fromJSON(steps.report.outputs.count) > 0
+        if: steps.report.outputs.share == 'true' && steps.report.outputs.status == 'complete' && fromJSON(steps.report.outputs.count) > 0
         env:
           DISCOVERY_OUTPUT_DIR: ${{ runner.temp }}/community-discovery
           GH_TOKEN: ${{ github.token }}

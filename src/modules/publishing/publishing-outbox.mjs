@@ -11,13 +11,27 @@ export function mergePublishingOutbox(existing, additions) {
 export async function dispatchPublishingOutbox(outbox, send) {
   const remaining = [];
   let accepted = 0;
-  for (const envelope of outbox) {
+  let bytesLeft = 512 * 1024;
+  let stopped = false;
+  for (const [index, envelope] of outbox.entries()) {
+    if (stopped || index >= 25) {
+      remaining.push(envelope);
+      continue;
+    }
+    const size = Buffer.byteLength(JSON.stringify(envelope));
+    if (size > bytesLeft) {
+      remaining.push(envelope);
+      continue;
+    }
+    bytesLeft -= size;
     try {
-      const response = await send(envelope);
-      if (response.status === 202) accepted += 1;
+      const { status, retryAfter } = await send(envelope);
+      if (status === 202) accepted += 1;
       else remaining.push(envelope);
+      stopped = Boolean(retryAfter) || [401, 402, 403, 429].includes(status) || status >= 500;
     } catch {
       remaining.push(envelope);
+      stopped = true;
     }
   }
   return { accepted, remaining };

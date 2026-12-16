@@ -1,7 +1,6 @@
 import { RateLimitError } from "../../shared/errors/rate-limit-error.mjs";
 import { sleep } from "../../shared/utils/time.mjs";
 import { buildCandidate } from "./build-candidate.mjs";
-import { classifyIssue } from "./classify-issue.mjs";
 import {
   activeDecisionKeys,
   aggregateMatch,
@@ -45,12 +44,13 @@ export async function discoverCandidates(options) {
   const pendingGroups = [...groups.values()].filter((group) => (
     !catalogKeys.has(group.repository.toLowerCase())
     && !reviewedKeys.has(group.repository.toLowerCase())
-    && group.matchedIssues.some((issue) => classifyIssue(issue).eligible)
+    && group.eligible
   ));
   const rawCandidates = [];
   let repositoriesEvaluated = 0;
 
   for (const group of pendingGroups) {
+    if (rateLimit.remaining === 0) break;
     try {
       const repository = await githubClient.fetchRepository(group.repository);
       await sleep(limits.requestDelayMs);

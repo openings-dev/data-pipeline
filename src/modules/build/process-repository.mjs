@@ -29,7 +29,7 @@ async function previousRecords(root, repository) {
 function checkIssue(issue, repository, now, verifier) {
   return assessListing({
     sourceId: repository + "#" + issue.number, repository, issueState: issue.state,
-    title: issue.title, description: issue.body, companyName: parseCompanyName(issue.title, issue.body),
+    title: issue.title, description: issue.body, labels: issue.labels, companyName: parseCompanyName(issue.title, issue.body),
     author: { handle: issue.user?.login }, createdAt: issue.created_at, updatedAt: issue.updated_at,
   }, { now, verifier });
 }

@@ -30,6 +30,8 @@ test("posts to the fixed publication intake path", async () => {
   assert.equal(response.status, 202);
   assert.equal(captured.url, "https://shadow.example/v1/publications");
   assert.equal(captured.init.method, "POST");
+  assert.equal(captured.init.redirect, "error");
+  assert.ok(captured.init.signal instanceof AbortSignal);
   assert.equal(captured.init.headers["x-pub-client"], "openings-data");
 });
 

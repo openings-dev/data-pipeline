@@ -1,3 +1,4 @@
+import { destinationHold } from "./application-status.mjs";
 import { Resolver } from "node:dns/promises";
 import { request } from "node:https";
 import { BlockList, isIPv4 } from "node:net";
@@ -15,7 +16,6 @@ for (const range of [
 
 const publicIPv4 = address => isIPv4(address) && !denied.check(address);
 const ambiguous = { holdReason: "ambiguous" };
-const onlyPublicParams = /^(gh_jid|job|jobid|job_id|position|positionid|requisition|vacancy)$/i;
 
 function head(url, address) {
   return new Promise((resolve, reject) => {
@@ -40,6 +40,8 @@ export function createApplicationVerifier({
   probe = head, budget = 100,
 } = {}) {
   const cache = new Map();
+  const throttled = new Set();
+  if (!Number.isSafeInteger(budget) || budget < 0 || budget > 100) throw new Error("Invalid probe budget");
   return async function verify(initial, blocked) {
     let url = publicLink(initial);
     const seen = new Set();
@@ -49,23 +51,21 @@ export function createApplicationVerifier({
         if (blocked(url)) return { holdReason: "policy" };
         // Unrecognized direct links are never fetched. Unknown redirect destinations stay on hold.
         if (!isShortLink(url) && !isCareerLink(url)) return hop ? ambiguous : { url };
-        if (url.protocol !== "https:" || /(?:token|password|reset|unsubscribe|logout|confirm)/iu.test(url.pathname)) {
-          return ambiguous;
-        }
-        for (const key of [...url.searchParams.keys()]) {
-          if (!onlyPublicParams.test(key)) url.searchParams.delete(key);
-        }
+        const holdReason = destinationHold(url, hop > 0 && !isShortLink(url));
+        if (holdReason) return { holdReason };
         if (seen.has(url.href)) return ambiguous;
         seen.add(url.href);
         if (!cache.has(url.href)) {
-          if (budget-- <= 0) return ambiguous;
+          if (throttled.has(url.hostname) || budget <= 0) return ambiguous;
+          budget--;
           const answers = await resolve(url.hostname);
           if (!answers.length || !answers.every(publicIPv4)) return ambiguous;
           cache.set(url.href, await probe(url, answers[0]));
         }
         const { status, location } = cache.get(url.href);
         if (status === 410 || status === 404) return { holdReason: "unavailable" };
-        if (status >= 200 && status < 300) return isShortLink(url) ? ambiguous : { url };
+        if ([402, 429, 503].includes(status)) throttled.add(url.hostname);
+        if (status === 200) return isShortLink(url) ? ambiguous : { url };
         if (![301, 302, 303, 307, 308].includes(status) || !location) return ambiguous;
         url = publicLink(new URL(location, url));
       }

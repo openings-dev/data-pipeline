@@ -1,3 +1,4 @@
+import { RateLimitError } from "../../shared/errors/rate-limit-error.mjs";
 import { requestGitHubJson } from "./github-request.mjs";
 
 function repositoryUrl(repository, suffix = "") {
@@ -25,13 +26,13 @@ function rateLimitFrom(headers) {
   };
 }
 
-export function createGitHubDiscoveryClient({ token, logger }) {
-  const request = (url, options = {}) => requestGitHubJson({
-    url,
-    token,
-    logger,
-    ...options,
-  });
+export function createGitHubDiscoveryClient({ token, logger, fetcher = fetch }) {
+  // Discovery is optional. Reserve capacity for collecting and checking active sources.
+  let remaining = token ? 250 : 40;
+  const request = (url, options = {}) => {
+    if (remaining-- <= 0) throw new RateLimitError("Discovery request budget reached.", null, null);
+    return requestGitHubJson({ url, token, logger, fetcher, ...options });
+  };
 
   return {
     async searchOpenIssues(query, { page = 1, perPage = 50 } = {}) {
