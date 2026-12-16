@@ -20,7 +20,7 @@ function emptyDimensions() {
 }
 function pushId(target, key, id) {
   if (!key) return;
-  target[key] = target[key] ?? [];
+  if (!Object.hasOwn(target, key)) target[key] = [];
   if (!target[key].includes(id)) target[key].push(id);
 }
 
@@ -53,7 +53,6 @@ export function buildFacetIndex(items) {
     for (const days of [7, 30, 90]) {
       if (item.freshness?.ageDays <= days) pushId(dimensions.freshness, String(days), item.id);
     }
-    pushId(dimensions.salaryDisclosed, item.salary ? "true" : "false", item.id);
 
     for (const value of item.taxonomy?.workModels ?? []) pushId(dimensions.workModels, value, item.id);
     for (const value of item.taxonomy?.areas ?? []) pushId(dimensions.areas, value, item.id);

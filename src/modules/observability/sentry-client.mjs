@@ -29,6 +29,8 @@ export function initializePipelineSentry(config = {}, sdk = Sentry) {
       release: sentryState.config.release,
       sendDefaultPii: false,
       tracesSampleRate: 0,
+      maxBreadcrumbs: 0,
+      tracePropagationTargets: [],
     });
     return true;
   }, false);

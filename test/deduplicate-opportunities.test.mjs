@@ -1,196 +1,61 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-
+import { mapIssueToOpportunity } from "../src/modules/opportunities/opportunity-mapper.mjs";
+import { applicationHashForUrl } from "../src/modules/opportunities/application-links.mjs";
 import { deduplicateOpportunities } from "../src/modules/opportunities/deduplicate-opportunities.mjs";
 
-function opportunity(overrides = {}) {
-  return {
-    id: "job-a",
-    sourceId: "community/a#1",
-    title: "Senior React Engineer",
-    description: "Apply at https://jobs.example.com/react?utm_source=community-a",
-    excerpt: "Build React products",
-    contentHash: "hash-a",
-    issueState: "open",
-    repository: "community/a",
-    repositoryUrl: "https://github.com/community/a",
-    country: "Brazil",
-    region: "South America",
-    sourceLocation: { country: "Brazil", countryCode: "BR", region: "South America" },
-    jobLocation: { country: "Brazil", countryCode: "BR", region: "South America", confidence: "explicit" },
-    tags: ["react"],
-    sourceTags: ["react"],
-    taxonomy: { areas: ["frontend"], technologies: ["react"], seniority: ["senior"], employmentTypes: [], workModels: ["remote"], languages: [] },
-    author: { id: "a", name: "A", handle: "a", avatarUrl: "" },
-    community: { id: "a", name: "A", avatarUrl: "", repository: "community/a", url: "https://github.com/community/a" },
-    companyName: "Acme",
-    createdAt: "2026-08-01T00:00:00.000Z",
-    updatedAt: "2026-08-02T00:00:00.000Z",
-    url: "https://github.com/community/a/issues/1",
-    sourceType: "github-issue",
-    ...overrides,
-  };
+function opening(number, body, link) {
+  return mapIssueToOpportunity({
+    number, title: "Senior React Engineer", state: "open",
+    body: "Company: Example\nLocation: Brazil\n" + body,
+    applicationHash: link && applicationHashForUrl(link),
+    created_at: "2026-08-0" + number + "T00:00:00Z",
+  }, { repository: "community/jobs-" + number, country: "Brazil" });
 }
 
-test("groups the same application URL and keeps the oldest open source primary", () => {
-  const original = opportunity();
-  const newerCopy = opportunity({
-    id: "job-b",
-    sourceId: "community/b#2",
-    repository: "community/b",
-    repositoryUrl: "https://github.com/community/b",
-    url: "https://github.com/community/b/issues/2",
-    description: "Apply: https://jobs.example.com/react?utm_source=community-b",
-    createdAt: "2026-08-03T00:00:00.000Z",
-    updatedAt: "2026-08-05T00:00:00.000Z",
-  });
-
-  const [canonical] = deduplicateOpportunities([newerCopy, original]);
-
-  assert.equal(canonical.id, original.id);
-  assert.equal(canonical.repository, original.repository);
-  assert.equal(canonical.createdAt, original.createdAt);
-  assert.equal(canonical.updatedAt, newerCopy.updatedAt);
-  assert.equal(canonical.sources.length, 2);
+test("matches a single normalized application and preserves IDs, dates and hashes per source", () => {
+  const first = opening(1, "Apply here.", "https://jobs.example.com/jobs/42?utm_source=a");
+  const second = opening(2, "Other instructions.", "https://jobs.example.com/jobs/42/?ref=b");
+  const group = deduplicateOpportunities([second, first]);
+  assert.equal(group.length, 1);
+  const [canonical] = group;
+  assert.equal(canonical.id, first.id);
+  assert.equal(canonical.updatedAt, second.updatedAt);
+  assert.equal(canonical.applicationHash, first.applicationHash);
   assert.deepEqual(canonical.deduplication, { sourceCount: 2 });
+  for (const [index, source] of [first, second].entries()) {
+    for (const key of ["id", "sourceId", "contentHash", "updatedAt"]) {
+      assert.equal(canonical.sources[index][key], source[key]);
+    }
+  }
+  assert.doesNotMatch(JSON.stringify(group), /jobs\.example|utm_source|Apply here|Other instructions/u);
 });
 
-test("does not group different roles that only share a company homepage", () => {
-  const first = opportunity({
-    id: "frontend-role",
-    title: "Frontend Engineer",
-    description: "About https://example.com and the frontend opening.",
-  });
-  const second = opportunity({
-    id: "backend-role",
-    sourceId: "community/b#2",
-    title: "Backend Engineer",
-    description: "About https://example.com and the backend opening.",
-  });
-
-  assert.equal(deduplicateOpportunities([first, second]).length, 2);
+test("identical normalized role, company, location and generated summaries cannot merge unrelated jobs", () => {
+  const a = opening(1, "Team alpha.");
+  const b = opening(2, "Team beta.");
+  assert.equal(a.description, b.description);
+  assert.equal(a.title, b.title);
+  assert.equal(deduplicateOpportunities([a, b]).length, 2);
+  const same = opening(3, "Team alpha.");
+  assert.equal(deduplicateOpportunities([a, same]).length, 1);
 });
 
-test("does not group different roles that only share a generic careers page", () => {
-  const first = opportunity({
-    id: "frontend-role",
-    title: "Frontend Engineer",
-    description: "See https://example.com/careers for the frontend opening.",
-  });
-  const second = opportunity({
-    id: "backend-role",
-    sourceId: "community/b#2",
-    title: "Backend Engineer",
-    description: "See https://example.com/careers for the backend opening.",
-  });
-
-  assert.equal(deduplicateOpportunities([first, second]).length, 2);
+test("distinct application IDs override coincident revisions", () => {
+  const a = opening(1, "Apply via the form", "https://jobs.example.com/jobs/1");
+  const b = opening(2, "Apply via the form", "https://jobs.example.com/jobs/2");
+  assert.equal(a.contentHash, b.contentHash);
+  assert.equal(deduplicateOpportunities([a, b]).length, 2);
 });
 
-test("does not treat a shared external article as an application URL", () => {
-  const article = "https://news.example.com/content/ac773779-98ba-442d-a1f2-a14f1a67ddfe";
-  const first = opportunity({
-    id: "java-role",
-    title: "Java Engineer",
-    description: `Company background: ${article}. Apply in the issue.`,
-  });
-  const second = opportunity({
-    id: "python-role",
-    sourceId: "community/b#2",
-    title: "Python Engineer",
-    description: `Company background: ${article}. Apply in the issue.`,
-  });
-
-  assert.equal(deduplicateOpportunities([first, second]).length, 2);
-});
-
-test("does not treat shared GitHub documentation as an application URL", () => {
-  const guide = "https://github.com/community/jobs/blob/main/README.md#posting-rules";
-  const first = opportunity({
-    id: "design-role",
-    title: "Product Designer",
-    description: `Read ${guide} before applying.`,
-  });
-  const second = opportunity({
-    id: "data-role",
-    sourceId: "community/b#2",
-    title: "Data Engineer",
-    description: `Read ${guide} before applying.`,
-  });
-
-  assert.equal(deduplicateOpportunities([first, second]).length, 2);
-});
-
-test("does not treat content on a careers host as an application URL", () => {
-  const article = "https://careers.example.com/blog/engineering-culture";
-  const first = opportunity({
-    id: "platform-role",
-    title: "Platform Engineer",
-    description: `Learn about us at ${article}.`,
-  });
-  const second = opportunity({
-    id: "mobile-role",
-    sourceId: "community/b#2",
-    title: "Mobile Engineer",
-    description: `Learn about us at ${article}.`,
-  });
-
-  assert.equal(deduplicateOpportunities([first, second]).length, 2);
-});
-
-test("does not treat content nested under a careers path as an application URL", () => {
-  const article = "https://example.com/careers/blog/engineering-culture";
-  const first = opportunity({
-    id: "security-role",
-    title: "Security Engineer",
-    description: `Company story: ${article}.`,
-  });
-  const second = opportunity({
-    id: "qa-role",
-    sourceId: "community/b#2",
-    title: "QA Engineer",
-    description: `Company story: ${article}.`,
-  });
-
-  assert.equal(deduplicateOpportunities([first, second]).length, 2);
-});
-
-test("does not treat GitHub aliases as application URLs", () => {
-  const guide = "https://www.github.com/community/jobs/blob/main/README.md";
-  const first = opportunity({
-    id: "support-role",
-    title: "Support Engineer",
-    description: `Read ${guide} before applying.`,
-  });
-  const second = opportunity({
-    id: "sre-role",
-    sourceId: "community/b#2",
-    title: "Site Reliability Engineer",
-    description: `Read ${guide} before applying.`,
-  });
-
-  assert.equal(deduplicateOpportunities([first, second]).length, 2);
-});
-
-test("groups an exact normalized title, company, and location", () => {
-  const copy = opportunity({
-    id: "job-copy",
-    sourceId: "community/c#3",
-    repository: "community/c",
-    url: "https://github.com/community/c/issues/3",
-    description: "Different application instructions",
-  });
-  assert.equal(deduplicateOpportunities([opportunity(), copy]).length, 1);
-});
-
-test("does not group generic feed titles without matching content or application URL", () => {
-  const first = opportunity({ id: "one", title: "New Internship", companyName: undefined, description: "Company One role", contentHash: "one" });
-  const second = opportunity({ id: "two", title: "New Internship", companyName: undefined, description: "Company Two role", contentHash: "two" });
-  assert.equal(deduplicateOpportunities([first, second]).length, 2);
-});
-
-test("groups stable normalized title and description content", () => {
-  const first = opportunity({ description: "Build APIs with Node.js", companyName: undefined });
-  const second = opportunity({ id: "copy", sourceId: "community/b#4", repository: "community/b", description: "  Build APIs   with Node.js  ", companyName: undefined });
-  assert.equal(deduplicateOpportunities([first, second]).length, 1);
+test("articles, homepages, careers indexes and GitHub docs are not application identities", () => {
+  for (const link of [
+    "https://example.com", "https://example.com/careers",
+    "https://news.example.com/content/a23", "https://careers.example.com/blog/our-history",
+    "https://www.github.com/community/jobs/blob/main/README.md",
+    "https://example.com/careers/blog/our-history",
+  ]) {
+    assert.equal(applicationHashForUrl(link), undefined);
+    assert.equal(deduplicateOpportunities([opening(1, "First", link), opening(2, "Second", link)]).length, 2);
+  }
 });

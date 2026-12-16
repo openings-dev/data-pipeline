@@ -34,6 +34,7 @@ export function buildStaticApiManifest(params) {
     dataHash: sha256Json({
       jobIds,
       descriptionNoticeVersion: 1,
+      revisions: items.map(item => sha256Json(item)),
       contentLicenses: items.map(item => item.contentLicenses ?? []),
       facetSummary,
       communities: communities.items,
@@ -53,6 +54,7 @@ export function buildStaticApiManifest(params) {
     },
     files: {
       sourceLicenses: "api/source-licenses.json",
+      visibility: "api/visibility.json",
       facets: staticApiFacetIndexPath(),
       pageLookup: staticApiPageLookupPath(),
       search: staticApiSearchIndexPath(),

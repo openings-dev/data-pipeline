@@ -5,9 +5,6 @@ import {
   workModelFrom,
 } from "./job-location-text.mjs";
 
-const LEVEL = { unknown: 0, inferred: 1, declared: 2 };
-const FIELDS = ["location", "salary", "seniority", "workModel"];
-
 function isPresent(value) {
   return Array.isArray(value) ? value.length > 0 : Boolean(value);
 }
@@ -17,16 +14,8 @@ function provenanceFor(present, declared) {
   return declared ? "declared" : "inferred";
 }
 
-export function strongestProvenance(values) {
-  return values.reduce(
-    (best, value) => (LEVEL[value] ?? 0) > LEVEL[best] ? value : best,
-    "unknown",
-  );
-}
-
 export function buildDataProvenance({
   jobLocation,
-  salary,
   taxonomy,
   declaredFields = new Set(),
 }) {
@@ -40,7 +29,7 @@ export function buildDataProvenance({
 
   return {
     location: provenanceFor(hasLocation, declared.has("location")),
-    salary: provenanceFor(isPresent(salary), declared.has("salary")),
+    salary: "unknown", // Schema v6 clients still read this property.
     seniority: provenanceFor(
       isPresent(taxonomy?.seniority),
       declared.has("seniority"),
@@ -59,7 +48,6 @@ export function addIssueDataProvenance(
   const declaredFields = new Set([
     ...(structured.country || structured.locationDetails || titleCity(title) ||
       titleCountryHint(title) || labeled ? ["location"] : []),
-    ...(structured.salary ? ["salary"] : []),
     ...(structured.seniority ? ["seniority"] : []),
     ...(structured.workModel || workModelFrom(title) || workModelFrom(locationDetails)
       ? ["workModel"] : []),
@@ -68,18 +56,8 @@ export function addIssueDataProvenance(
     ...opportunity,
     dataProvenance: buildDataProvenance({
       jobLocation: opportunity.jobLocation,
-      salary: opportunity.salary,
       taxonomy: opportunity.taxonomy,
       declaredFields,
     }),
   };
-}
-
-export function mergeDataProvenance(items) {
-  return Object.fromEntries(FIELDS.map((field) => [
-    field,
-    strongestProvenance(
-      items.map((item) => item.dataProvenance?.[field] ?? "unknown"),
-    ),
-  ]));
 }

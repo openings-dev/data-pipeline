@@ -4,6 +4,7 @@ import { writeJsonIfChanged } from "../storage/write-json-if-changed.mjs";
 
 const SNAPSHOT_WRITE_OPTIONS = {
   ignoredComparisonFields: ["generatedAt"],
+  maxLines: 4000,
 };
 
 function collectNextSnapshotFiles(snapshot) {

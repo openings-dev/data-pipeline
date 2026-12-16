@@ -5,7 +5,7 @@ import { processRepository } from '../src/modules/build/process-repository.mjs';
 const base = { repository: 'example/jobs', owner: 'example', url: 'https://github.com/example/jobs', country: 'United States', countryCode: 'US', region: 'North America' };
 const issue = (number, title, body, labels = []) => ({ number, id: number, title, body, labels, state: 'open', html_url: `https://github.com/example/jobs/issues/${number}`, created_at: '2026-11-23T00:00:00Z' });
 const form = '### Company Name\n\nExample\n\n### Internship Title\n\nSoftware Engineering Intern\n\n### Link to Internship Posting\n\nhttps://example.com/careers/123';
-const run = (issues, issuePolicy) => processRepository({ repository: { ...base, issuePolicy }, githubClient: { fetchRecentIssues: async () => issues } });
+const run = (issues, issuePolicy) => processRepository({ repository: { ...base, issuePolicy }, githubClient: { now: new Date('2026-12-16T00:00:00Z'), fetchRecentIssues: async () => issues } });
 
 test('mixed job-list sources admit role submissions, not discussion or editing requests', async () => {
   const result = await run([
@@ -15,9 +15,11 @@ test('mixed job-list sources admit role submissions, not discussion or editing r
     issue(4, 'Hardware engineering', 'The page is not loading.'),
   ], 'structured-submissions');
   assert.deepEqual(result.items.map(x => x.sourceId), ['example/jobs#2']);
-  assert.equal(result.items[0].title, 'Software Engineering Intern — Example');
-  assert.equal(result.items[0].sourceTitle, 'New Internship');
-  assert.equal(result.items[0].description, form);
+  assert.equal(result.items[0].title, 'Software Engineering Intern');
+  assert.equal(result.items[0].companyName, 'Example');
+  assert.equal(result.items[0].sourceTitle, undefined);
+  assert.doesNotMatch(result.items[0].description, /https|Link to Internship Posting|###/u);
+  assert.match(result.items[0].applicationHash, /^[a-f0-9]{64}$/u);
   assert.equal(result.openIssues, 1);
 });
 
@@ -27,8 +29,10 @@ test('BDO-style and SpeedyApply form headings retain genuine submissions', async
     issue(2, 'New Position', '### Company Name\n\nExample\n\n### Position Title\n\nApplication Support Analyst\n\n### Position Application Link\n\nhttps://example.com/jobs/456'),
   ], 'structured-submissions');
   assert.equal(result.items.length, 2);
-  assert.equal(result.items[0].title, 'Co-op or Intern, Technology - BizApps — BDO');
-  assert.equal(result.items[1].title, 'Application Support Analyst — Example');
+  assert.equal(result.items[0].title, 'Intern');
+  assert.equal(result.items[0].companyName, 'BDO');
+  assert.equal(result.items[1].title, 'Application Support Analyst');
+  assert.equal(result.items[1].companyName, 'Example');
 });
 
 test('job-list admission rejects empty placeholders and non-web application fields', async () => {
@@ -57,12 +61,12 @@ test('company-careers sources retain employer submissions but not contributor ta
   assert.deepEqual(result.items.map(x => x.sourceId), ['example/jobs#1']);
 });
 
-test('unconfigured community job boards retain label-free and support roles unchanged', async () => {
+test('unconfigured community job boards retain label-free and support roles without raw titles', async () => {
   const result = await run([
     issue(1, '[PRESENCIAL] Application Support Analyst - Truppe', 'Contact us to apply.'),
     issue(2, 'New Internship', form),
   ]);
-  assert.deepEqual(result.items.map(x => x.title), ['[PRESENCIAL] Application Support Analyst - Truppe', 'New Internship']);
+  assert.deepEqual(result.items.map(x => x.title), ['Application Support Analyst', 'Internship']);
 });
 
 test('catalog configures reviewed mixed sources and excludes directory-maintenance sources', async () => {
@@ -85,13 +89,14 @@ test('plain Company/Role/Link submissions retain their source attribution', asyn
     issue(1, 'Marshall Wace Graduate Programme', 'Company: Marshall Wace\nRole: Software/Infrastructure Graduate - 2027 - Singapore\nLink: https://example.com/careers/123\n\nAn employer graduate role.'),
   ], 'structured-submissions');
   assert.equal(result.items.length, 1);
-  assert.equal(result.items[0].title, 'Marshall Wace Graduate Programme');
+  assert.equal(result.items[0].title, 'Graduate Programme');
+  assert.equal(result.items[0].companyName, 'Marshall Wace');
 });
 
 test('reviewed issue exclusions affect only that repository and issue number', async () => {
   const issues = [issue(6, 'Complaint about unrelated jobs', 'Discussion'), issue(8, 'Application Support Engineer', 'A real position')];
   const repository = { ...base, excludedIssues: [{ number: 6, reason: 'Reviewed complaint, not a vacancy', evidenceUrl: 'https://github.com/example/jobs/issues/6' }] };
-  const result = await processRepository({ repository, githubClient: { fetchRecentIssues: async () => issues } });
+  const result = await processRepository({ repository, githubClient: { now: new Date('2026-12-16T00:00:00Z'), fetchRecentIssues: async () => issues } });
   assert.deepEqual(result.items.map(x => x.sourceId), ['example/jobs#8']);
   assert.equal((await run(issues)).items.length, 2);
 });

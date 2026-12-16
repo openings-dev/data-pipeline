@@ -4,7 +4,6 @@ import test from "node:test";
 import { canonicalOpportunity } from "../src/modules/opportunities/canonical-opportunity.mjs";
 import {
   buildDataProvenance,
-  mergeDataProvenance,
 } from "../src/modules/opportunities/data-provenance.mjs";
 import { mapIssueToOpportunity } from "../src/modules/opportunities/opportunity-mapper.mjs";
 
@@ -20,7 +19,7 @@ test("classifies declared, inferred, and unknown job facts", () => {
     declaredFields: new Set(["location", "workModel"]),
   }), {
     location: "declared",
-    salary: "inferred",
+    salary: "unknown",
     seniority: "inferred",
     workModel: "declared",
   });
@@ -58,13 +57,13 @@ test("marks explicit location and work model facts as declared", () => {
 
   assert.deepEqual(opportunity.dataProvenance, {
     location: "declared",
-    salary: "inferred",
+    salary: "unknown",
     seniority: "inferred",
     workModel: "declared",
   });
 });
 
-test("keeps parser-derived salary and seniority inferred", () => {
+test("keeps seniority and omits parsed compensation", () => {
   const opportunity = mapIssueToOpportunity({
     id: 2,
     number: 8,
@@ -84,17 +83,18 @@ test("keeps parser-derived salary and seniority inferred", () => {
     region: "Global",
   });
 
-  assert.equal(opportunity.dataProvenance.salary, "inferred");
+  assert.equal(opportunity.dataProvenance.salary, "unknown");
+  assert.equal(Object.hasOwn(opportunity, "salary"), false);
   assert.equal(opportunity.dataProvenance.seniority, "inferred");
   assert.equal(opportunity.dataProvenance.location, "unknown");
   assert.equal(opportunity.dataProvenance.workModel, "inferred");
 });
 
-test("a duplicate group keeps the strongest evidence per field", () => {
+test("a duplicate cannot restore absent facts from secondary sources", () => {
   const inferred = {
     dataProvenance: {
       location: "inferred",
-      salary: "inferred",
+      salary: "unknown",
       seniority: "unknown",
       workModel: "inferred",
     },
@@ -107,13 +107,6 @@ test("a duplicate group keeps the strongest evidence per field", () => {
       workModel: "unknown",
     },
   };
-
-  assert.deepEqual(mergeDataProvenance([inferred, declared]), {
-    location: "declared",
-    salary: "inferred",
-    seniority: "declared",
-    workModel: "inferred",
-  });
 
   const base = {
     id: "one",
@@ -142,6 +135,8 @@ test("a duplicate group keeps the strongest evidence per field", () => {
     {
       ...base,
       id: "two",
+      salary: { currency: "EUR", max: 1 },
+      companyName: "Historical",
       sourceId: "community/b#2",
       repository: "community/b",
       createdAt: "2026-08-02T00:00:00.000Z",
@@ -149,10 +144,7 @@ test("a duplicate group keeps the strongest evidence per field", () => {
     },
   ]);
 
-  assert.deepEqual(canonical.dataProvenance, {
-    location: "declared",
-    salary: "inferred",
-    seniority: "declared",
-    workModel: "inferred",
-  });
+  assert.deepEqual(canonical.dataProvenance, inferred.dataProvenance);
+  assert.equal("salary" in canonical, false);
+  assert.equal("companyName" in canonical, false);
 });

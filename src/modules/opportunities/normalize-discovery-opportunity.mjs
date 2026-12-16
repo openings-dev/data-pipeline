@@ -33,7 +33,6 @@ export function normalizeDiscoveryOpportunity(item) {
     dataProvenance: {
       ...buildDataProvenance({
         jobLocation,
-        salary: item.salary,
         taxonomy,
         declaredFields: legacyDeclaredFields,
       }),

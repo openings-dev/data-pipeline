@@ -5,6 +5,7 @@
   "type": "module",
   "description": "Public data pipeline for openings.dev",
   "scripts": {
+    "audit:index": "node scripts/audit-index.mjs",
     "build:snapshot": "node scripts/build-opportunities.mjs",
     "publish:production": "node scripts/dispatch-publishing-outbox.mjs",
     "smoke:publishing-production": "node scripts/smoke-publishing-production.mjs",

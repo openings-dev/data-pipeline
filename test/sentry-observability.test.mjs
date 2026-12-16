@@ -76,6 +76,8 @@ test("initializes without personal data or performance tracing", () => {
       release: "commit-abc",
       sendDefaultPii: false,
       tracesSampleRate: 0,
+      maxBreadcrumbs: 0,
+      tracePropagationTargets: [],
     },
   ]);
 });

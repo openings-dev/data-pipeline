@@ -46,10 +46,9 @@ ${countries}
 | --- | ---: |
 ${technologies}
 
-## Work and salary signals
+## Work models
 
 - Work models: ${workModels}
-- **${report.salaryDisclosure.percentage}% disclose salary** (${integer.format(report.salaryDisclosure.disclosed)} of ${integer.format(report.salaryDisclosure.disclosed + report.salaryDisclosure.undisclosed)} jobs)
 
 ## Method
 

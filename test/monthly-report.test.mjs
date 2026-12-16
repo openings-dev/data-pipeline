@@ -31,7 +31,7 @@ test("builds a deterministic report from the public manifest", () => {
   const report = buildMonthlyReport(manifest);
 
   assert.equal(report.schemaVersion, 1);
-  assert.equal(report.methodologyVersion, 1);
+  assert.equal(report.methodologyVersion, 2);
   assert.equal(report.period, "2026-09");
   assert.equal(report.snapshot.generatedAt, manifest.generatedAt);
   assert.equal(report.snapshot.dataHash, manifest.dataHash);
@@ -51,11 +51,9 @@ test("builds a deterministic report from the public manifest", () => {
     { model: "hybrid", openOpportunities: 2 },
     { model: "on-site", openOpportunities: 1 },
   ]);
-  assert.deepEqual(report.salaryDisclosure, {
-    disclosed: 5,
-    undisclosed: 7,
-    percentage: 41.7,
-  });
+  assert.equal("salaryDisclosure" in report, false);
+  const { salaryDisclosed, ...facets } = manifest.facets;
+  assert.deepEqual(buildMonthlyReport({ ...manifest, facets }), report);
 });
 
 test("renders a readable public report and index", () => {
@@ -67,7 +65,7 @@ test("renders a readable public report and index", () => {
   assert.match(markdown, /12 open jobs/u);
   assert.match(markdown, /\| Brazil \| 8 \|/u);
   assert.match(markdown, /\| nodejs \| 7 \|/u);
-  assert.match(markdown, /41\.7% disclose salary/u);
+  assert.doesNotMatch(markdown, /salary/iu);
   assert.equal(index.latestPeriod, "2026-09");
   assert.equal(index.reports[0].json, "2026-09.json");
   assert.equal(index.reports[0].markdown, "2026-09.md");

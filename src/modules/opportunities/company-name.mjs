@@ -5,6 +5,8 @@ export function parseCompanyName(title, body) {
   const labeledMatch = source.match(
     /(?:company|empresa|companhia|cliente)\s*[:|-]\s*([^\n|]{2,80})/i,
   );
+  const heading = source.match(/^#{2,6}[ \t]*(?:company(?: name)?|empresa)[ \t]*\n+([^\n]{2,64})$/imu);
+  if (heading) return normalizeText(heading[1]);
   if (labeledMatch) {
     const normalized = normalizeText(labeledMatch[1]);
     return normalized.length <= 64 ? normalized : undefined;

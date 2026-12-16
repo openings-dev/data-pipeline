@@ -32,18 +32,20 @@ function hasEquivalentJson(currentContent, nextValue, ignoredComparisonFields) {
 /**
  * @param {string} filePath
  * @param {unknown} value
- * @param {{ignoredComparisonFields?: Array<string>}} [options]
+ * @param {{ignoredComparisonFields?: Array<string>; maxLines?: number}} [options]
  */
 export async function writeJsonIfChanged(filePath, value, options = {}) {
   const ignoredComparisonFields = options.ignoredComparisonFields ?? [];
-  const nextContent = `${JSON.stringify(value, null, 2)}\n`;
+  const pretty = `${JSON.stringify(value, null, 2)}\n`;
+  const withinLimit = content => !options.maxLines || content.split("\n", options.maxLines + 1).length <= options.maxLines;
+  const nextContent = withinLimit(pretty) ? pretty : `${JSON.stringify(value)}\n`;
 
   try {
     const currentContent = await readFile(filePath, "utf8");
 
     if (
       currentContent === nextContent
-      || hasEquivalentJson(currentContent, value, ignoredComparisonFields)
+      || (withinLimit(currentContent) && hasEquivalentJson(currentContent, value, ignoredComparisonFields))
     ) {
       return false;
     }
