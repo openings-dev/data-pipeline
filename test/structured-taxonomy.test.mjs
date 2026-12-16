@@ -34,7 +34,7 @@ test("normalizes Portuguese employment and seniority terms", () => {
   });
 });
 
-test("mapper preserves raw source tags separately from structured taxonomy", () => {
+test("mapper derives source tags only from approved taxonomy values", () => {
   const opportunity = mapIssueToOpportunity({
     id: 1,
     number: 10,
@@ -53,7 +53,7 @@ test("mapper preserves raw source tags separately from structured taxonomy", () 
     region: "Global",
   });
 
-  assert.deepEqual(opportunity.sourceTags, ["frontend", "help wanted"]);
+  assert.deepEqual(opportunity.sourceTags, ["frontend", "full-time", "react", "remote", "senior", "typescript"]);
   assert.deepEqual(opportunity.taxonomy.areas, ["frontend"]);
   assert.deepEqual(opportunity.taxonomy.technologies, ["react", "typescript"]);
   assert.deepEqual(opportunity.taxonomy.seniority, ["senior"]);

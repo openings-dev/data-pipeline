@@ -36,7 +36,7 @@ jobs:
       - name: Build opportunities snapshot
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          MAX_ISSUES_PER_REPOSITORY: "30"
+          MAX_ISSUES_PER_REPOSITORY: "100"
           MAX_REPOSITORIES: "0"
           REQUEST_DELAY_MS: "120"
           SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
@@ -44,6 +44,9 @@ jobs:
           SENTRY_MONITOR_SLUG: opportunities-sync
           SENTRY_RELEASE: ${{ github.sha }}
         run: npm run build:snapshot
+
+      - name: Check public records and pending web publications
+        run: npm run audit:index
 
       - name: Submit production publications
         if: vars.PUBLISHING_PRODUCTION_ENABLED == 'true'
@@ -56,7 +59,7 @@ jobs:
       - name: Commit and push snapshot
         id: snapshot
         run: |
-          if git diff --quiet -- snapshots/opportunities; then
+          if git diff --quiet -- snapshots/opportunities snapshots/publishing && [[ -z "$(git ls-files --others --exclude-standard -- snapshots)" ]]; then
             echo "No snapshot changes to commit."
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0

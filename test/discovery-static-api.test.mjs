@@ -87,7 +87,11 @@ test("publishes schema 6 structured facets, weighted search fields, and source a
   assert.deepEqual(facets.dimensions.tags.remote, [canonicalId]);
   assert.equal(manifest.facets.tags.remote, 1);
   assert.deepEqual(facets.dimensions.technologies.react, [canonicalId]);
-  assert.deepEqual(facets.dimensions.salaryDisclosed.true, [canonicalId]);
+  assert.deepEqual(facets.dimensions.salaryDisclosed, {});
+  assert.equal("salary" in page.items[0], false);
+  assert.equal(page.items[0].factualVersion, 1);
+  assert.equal(page.items[0].sources.every(source => /^[a-f0-9]{64}$/u.test(source.contentHash)), true);
+  assert.doesNotMatch(JSON.stringify(files), /Build React applications|100000[},]/u);
   assert.deepEqual(facets.dimensions.freshness["30"], [canonicalId]);
   assert.deepEqual(facets.dimensions.freshness.fresh, [canonicalId]);
   assert.equal(search.items[0].fields.title, "senior react engineer");
@@ -102,7 +106,7 @@ test("publishes schema 6 structured facets, weighted search fields, and source a
   assert.equal(statusHistory.runs[0].openOpportunities, 1);
   assert.deepEqual(page.items[0].dataProvenance, {
     location: "declared",
-    salary: "inferred",
+    salary: "unknown",
     seniority: "inferred",
     workModel: "declared",
   });
@@ -128,5 +132,5 @@ test("enriches legacy snapshot items while rebuilding the static API", () => {
 
   assert.equal(enriched.jobLocation.country, "Brazil");
   assert.deepEqual(enriched.taxonomy.technologies, ["django", "python", "react"]);
-  assert.deepEqual(enriched.sourceTags, [...legacy.tags].sort());
+  assert.deepEqual(enriched.sourceTags, ["django", "internship", "python", "react", "remote", "senior"]);
 });

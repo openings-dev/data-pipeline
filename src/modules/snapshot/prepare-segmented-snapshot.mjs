@@ -1,3 +1,4 @@
+import { toFactualOpportunity } from "../opportunities/factual-opportunity.mjs";
 import { toSnapshotPath } from "./snapshot-paths.mjs";
 import { buildCountrySnapshot } from "./build-country-snapshot.mjs";
 import { buildGlobalIndex } from "./build-global-index.mjs";
@@ -28,7 +29,11 @@ export function prepareSegmentedSnapshot(params) {
       .filter(repository => allowed.has(repository.repository.toLowerCase()))
       .map(repository => {
         const license = allowed.get(repository.repository.toLowerCase()).contentLicense;
-        return { ...repository, items: repository.items.map(item => license ? { ...item, contentLicenses: [license] } : item) };
+        const items = repository.items.map(item => {
+          const safe = toFactualOpportunity(item);
+          return license ? { ...safe, contentLicenses: [license] } : safe;
+        });
+        return { ...repository, items };
       }) }))
     .filter(country => country.repositories.length > 0)
     .map((countryResult) => buildCountrySnapshot({ snapshotRootDir, generatedAt, countryResult }))

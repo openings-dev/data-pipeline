@@ -1,4 +1,3 @@
-import { RateLimitError } from "../../shared/errors/rate-limit-error.mjs";
 import { sleep } from "../../shared/utils/time.mjs";
 import { processRepository } from "./process-repository.mjs";
 
@@ -13,27 +12,15 @@ export async function processCountry(params) {
   for (let index = 0; index < countryGroup.repositories.length; index += 1) {
     const repository = countryGroup.repositories[index];
 
-    try {
-      const result = await processRepository({ repository, githubClient });
-      byRepository.push(result);
-      logger.info("repository-processed", {
-        country_code: countryGroup.countryCode,
-        repository: result.repository,
-        opportunities: result.items.length,
-      });
-    } catch (error) {
-      if (error instanceof RateLimitError) {
-        throw error;
-      }
-
-      const message = error instanceof Error ? error.message : "Unknown error";
-      failedRepositories.push({ repository: repository.repository, error: message });
-      logger.warn("repository-failed", {
-        country_code: countryGroup.countryCode,
-        repository: repository.repository,
-        error: message,
-      });
-    }
+    // Never commit a partial scan as a mass withdrawal. No raw provider errors in public snapshots.
+    const result = await processRepository({ repository, githubClient });
+    byRepository.push(result);
+    logger.info("repository-processed", {
+      country_code: countryGroup.countryCode,
+      repository: result.repository,
+      opportunities: result.items.length,
+      pending: result.items.filter(item => item.publicationHold).length,
+    });
 
     if (requestDelayMs > 0 && index < countryGroup.repositories.length - 1) {
       await sleep(requestDelayMs);

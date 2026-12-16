@@ -50,14 +50,10 @@ export function buildMonthlyReport(manifest) {
     regions: requireCount(totals.regions, "regions"),
     repositories: requireCount(totals.repositories, "repositories"),
   };
-  const salaryFacets = requireRecord(facets.salaryDisclosed, "salary disclosure facets");
-  const disclosed = requireCount(salaryFacets.true, "salary disclosed");
-  const undisclosed = requireCount(salaryFacets.false, "salary undisclosed");
-  const salaryTotal = disclosed + undisclosed;
 
   return {
     schemaVersion: 1,
-    methodologyVersion: 1,
+    methodologyVersion: 2,
     period: generatedAt.slice(0, 7),
     snapshot: {
       generatedAt,
@@ -67,11 +63,6 @@ export function buildMonthlyReport(manifest) {
     topCountries: rankedFacet(facets.countries, "country", 10),
     topTechnologies: rankedFacet(facets.technologies, "technology", 10),
     workModels: rankedFacet(facets.workModels, "model"),
-    salaryDisclosure: {
-      disclosed,
-      undisclosed,
-      percentage: salaryTotal === 0 ? 0 : Number(((disclosed / salaryTotal) * 100).toFixed(1)),
-    },
   };
 }
 

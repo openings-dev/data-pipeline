@@ -18,3 +18,12 @@ export function documentedSources(repositories) {
     return [{ ...repository, contentLicense }];
   });
 }
+
+// Compare the exact approved licence file on the current default branch before each collection.
+export function reviewedLicense(repository) {
+  const evidence = sources.get(repository.toLowerCase());
+  if (!evidence?.readmeExplicitMit || !evidence.licensePredatesAllCurrentIssues ||
+      !/^[a-f0-9]{40}$/u.test(evidence.licenseBlobSha)) return null;
+  const file = evidence.licenseUrl.split("/").at(-1);
+  return /^LICENSE(?:\.md)?$/iu.test(file) ? { file, sha: evidence.licenseBlobSha } : null;
+}

@@ -24,11 +24,13 @@ export function buildWebEntityPublication({ sourceType, sourceId, title, summary
 
 function publicationsForJob(job) {
   const id = requireText(job.id, "id");
-  const revision = requireText(job.contentHash, "contentHash");
+  const sourceHash = requireText(job.contentHash, "contentHash");
+  const content = job.factualVersion === 1 ? { ...job, freshness: undefined } : job;
+  const revision = job.factualVersion === 1 ? hash(content) : sourceHash;
   const title = requireText(job.title, "title");
   const summary = typeof job.excerpt === "string" ? job.excerpt : "";
   const publications = [buildWebEntityPublication({ sourceType: "job", sourceId: id, title, summary,
-    canonicalPath: `/jobs/${id}`, content: job, revision })];
+    canonicalPath: `/jobs/${id}`, content, revision })];
 
   const handle = job.author?.handle;
   if (typeof handle === "string" && handle.length > 0) {

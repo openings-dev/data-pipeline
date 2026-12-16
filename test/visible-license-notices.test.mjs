@@ -2,13 +2,14 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFile } from 'node:fs/promises';
 import { readRepositoryCatalog } from '../src/modules/catalog/catalog-repository.mjs';
+import { toFactualOpportunity } from '../src/modules/opportunities/factual-opportunity.mjs';
 import { buildStaticApiFiles } from '../src/modules/snapshot/static-api/build-static-api-files.mjs';
 
 test('public descriptions end with complete attributed notices for every deduplicated source', async () => {
  const catalog=await readRepositoryCatalog('src/modules/catalog/repositories.json');
  const repositories=catalog.repositories.filter(x=>['backend-br/vagas','frontendbr/vagas'].includes(x.repository));
  const shard=JSON.parse(await readFile('snapshots/opportunities/countries/br/repositories/backend-br-vagas.json','utf8'));
- const original=shard.items.find(item=>item.issueState==='open');
+ const original=toFactualOpportunity(shard.items.find(item=>item.issueState==='open' && !item.publicationHold));
  const items=repositories.map((source,index)=>({...original,id:`${source.repository}#1`,sourceId:`${source.repository}#1`,repository:source.repository,url:`${source.url}/issues/1`,createdAt:`2026-11-0${index+1}T00:00:00Z`}));
  const before=structuredClone(items);
  const files=buildStaticApiFiles({snapshotRootDir:'/tmp/not-written',generatedAt:shard.generatedAt,repositories,countrySnapshots:[{repositoryShards:[{payload:{items}}]}]});

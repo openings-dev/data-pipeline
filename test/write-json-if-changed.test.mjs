@@ -207,3 +207,31 @@ test("writeSegmentedSnapshot removes retired author artifacts", async () => {
     await assert.rejects(readFile(retiredPath, "utf8"), { code: "ENOENT" });
   });
 });
+
+test("oversized snapshot shards switch to compact JSON while preserving all records", async () => {
+  await withTempDir(async snapshotRootDir => {
+    const relativePath = "countries/br/repositories/example-jobs.json";
+    const filePath = join(snapshotRootDir, relativePath);
+    const payload = { generatedAt: "2026-12-16T12:00:00Z",
+      items: Array.from({ length: 1500 }, (_, id) => ({ id, status: "open" })) };
+    const snapshot = {
+      snapshotRootDir,
+      globalIndex: { relativePath: "index.json", filePath: join(snapshotRootDir, "index.json"),
+        payload: { countries: [], staticApi: { files: [] } } },
+      countrySnapshots: [{
+        index: { relativePath: "countries/br/index.json", filePath: join(snapshotRootDir, "countries/br/index.json"),
+          payload: { byRepository: [{ file: relativePath }] } },
+        repositoryShards: [{ relativePath, filePath, payload }],
+      }],
+    };
+    await writeJson(filePath, payload);
+    assert.ok((await readFile(filePath, "utf8")).split("\n").length > 4000);
+    await writeSegmentedSnapshot(snapshot);
+    const compact = await readFile(filePath, "utf8");
+    assert.equal(compact.split("\n").length, 2);
+    assert.deepEqual(JSON.parse(compact), payload);
+    payload.generatedAt = "2026-12-16T15:00:00Z";
+    assert.equal((await writeSegmentedSnapshot(snapshot)).updated, false);
+    assert.equal(await readFile(filePath, "utf8"), compact);
+  });
+});
