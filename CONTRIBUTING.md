@@ -20,6 +20,7 @@ Front-end UI work belongs in `openings-dev/web`.
 - Do not reintroduce `snapshots/opportunities.json`.
 - Keep generated API files under `snapshots/opportunities/api/**`.
 - Keep source repositories in `src/modules/catalog/repositories.json`.
+- Preserve every source's issue URL, contributor attribution and `contentLicenses` when merging duplicate listings. Add full notices to published descriptions after deduplication so the original text, search index and excerpts stay unchanged.
 - Do not commit secrets or private source data.
 - Do not add mock datasets as substitutes for the generated snapshots.
 
@@ -70,20 +71,40 @@ These policies reject discussion/edit/maintenance labels within those sources. O
 
 For an individually reviewed non-vacancy in an otherwise valid board, use `excludedIssues: [{ number, reason, evidenceUrl }]` on that repository. The evidence URL must point to that exact source issue. This prevents its re-ingestion without suppressing future jobs or matching words globally; remove the exclusion if a later review establishes that the issue is a vacancy.
 
-When retiring a directory/software source, remove its catalog entry and record the evidence in `src/modules/discovery/discovery-decisions.json` so discovery does not propose it again. Rebuild the segmented snapshots and remove only matching unsent entries from the publishing outbox; published history is separate.
-
 Use `Global` only when the source genuinely publishes jobs without a country scope. It is not a fallback for an unknown or unreviewed location; unresolved location stays in the discovery inbox until a maintainer can classify it.
 
-The preferred flow is:
+### Reviewing discovery candidates
+
+Run `npm run discover:communities` and inspect `.artifacts/community-discovery/report.json`. If the report is `partial`, resolve the failed requests and rerun discovery. Reviews require a complete report.
+
+Check each issue in the report before recording your decisions in `.artifacts/community-discovery/reviews.json`. Use the exact evidence URL from the report. Low-confidence approvals require `confirmEvidence` to be true.
+
+```json
+{
+  "decisions": [
+    {
+      "repository": "owner/jobs",
+      "decision": "approved",
+      "reason": "The open issue describes a public job in India.",
+      "country": "India",
+      "countryCode": "IN",
+      "region": "Asia",
+      "locale": "en-IN",
+      "scope": "national",
+      "evidenceUrl": "https://github.com/owner/jobs/issues/123",
+      "confirmEvidence": true
+    }
+  ]
+}
+```
+
+Preview the changes before adding `--apply` to update the catalog and decision registry.
 
 ```bash
-npm run discover:communities
 npm run review:communities -- --report .artifacts/community-discovery/report.json --reviews .artifacts/community-discovery/reviews.json
 ```
 
-The review command is preview-only unless `--apply` is supplied. Discovery never publishes a source automatically.
-
-After editing the catalog, run:
+Inspect the diff, validate the catalog and rebuild the snapshot separately.
 
 ```bash
 npm run validate
@@ -91,6 +112,16 @@ npm run build:snapshot
 ```
 
 Commit catalog changes together with any generated snapshot changes when the dataset changes.
+
+## Retiring a source
+
+Remove the catalog entry and record the evidence in `src/modules/discovery/discovery-decisions.json` so discovery skips the source. Run `npm run rebuild:reviewed-snapshot` to filter existing source files before deduplication, remove obsolete files and refresh or remove affected pending publications.
+
+This offline rebuild updates the snapshot generation time and preserves issue timestamps. It leaves published posts and monthly reports unchanged.
+
+## Monthly reports
+
+Run `npm run report:monthly` to generate the [monthly report](./reports/monthly) for the snapshot month. Only the index can change after publication. If the command detects different data for an existing month, it stops. Keep the published report intact.
 
 ## Pull Requests
 
