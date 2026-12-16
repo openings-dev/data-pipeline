@@ -116,3 +116,23 @@ test("only confirmed closures produce closed records; missing, empty and expired
   assert.equal(held.items.length, 6);
   assert.ok(held.items.every(item => (item.issueState === "closed" || item.holdReason === "policy") && !item.description));
 });
+
+test("source status holds are rechecked and never persist raw labels or descriptions", async () => {
+  for (const [labels, reason] of [[[{ name: "Vaga encerrada" }], "unavailable"], [[], undefined]]) {
+    const { client } = mock(source(), license(), response([{ ...issue(42), labels }]));
+    const { items } = await processRepository({ repository, githubClient: { ...client, snapshotRoot: undefined } });
+    assert.equal(items[0].issueState, "open");
+    assert.equal(items[0].holdReason, reason);
+    assert.doesNotMatch(JSON.stringify(items), /Vaga encerrada|Private text/);
+  }
+});
+
+test("a scan stops before the anonymous request budget can be exceeded", async () => {
+  let calls = 0;
+  const client = createGitHubClient({ token: "", now, logger,
+    fetcher: async () => { calls++; return response(null, {}, 404); },
+  });
+  for (let i = 0; i < 50; i++) await assert.rejects(client.fetchRecentIssues(board), SourceHold);
+  await assert.rejects(client.fetchRecentIssues(board), IncompleteScan);
+  assert.equal(calls, 50);
+});

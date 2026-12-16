@@ -23,7 +23,7 @@ function candidateChecklist(candidate) {
     `- [ ] \`${candidate.repository}\` — ${candidate.confidence} confidence, ${candidate.openJobsFound} open job(s) found`,
   ];
   for (const evidence of candidate.evidence) {
-    lines.push(`  - Evidence: [#${evidence.number} — ${escapeMarkdown(evidence.title)}](${evidence.url})`);
+    lines.push(`  - Evidence: [#${evidence.number}](${evidence.url})`);
   }
   lines.push(`  - Suggested location: ${escapeMarkdown(locationLabel(candidate))} (confirm before approval)`);
   lines.push(`  - Why: ${candidate.reasons.map(escapeMarkdown).join(", ")}`);

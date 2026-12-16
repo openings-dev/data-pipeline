@@ -1,3 +1,5 @@
+import { classifyIssue } from "./classify-issue.mjs";
+
 export function repositoryFromIssue(issue) {
   try {
     const parts = new URL(issue.repository_url).pathname.split("/").filter(Boolean);
@@ -20,8 +22,11 @@ export function activeDecisionKeys(decisions, today) {
 
 export function aggregateMatch(groups, repository, query, issue) {
   const key = repository.toLowerCase();
-  const group = groups.get(key) ?? { repository, queryMatches: [], matchedIssues: [] };
-  group.queryMatches.push({ queryId: query.id, locationHint: query.locationHint ?? null });
-  group.matchedIssues.push(issue);
+  const group = groups.get(key) ?? { repository, queryMatches: [], eligible: false };
+  if (!group.queryMatches.some(match => match.queryId === query.id)) {
+    group.queryMatches.push({ queryId: query.id, locationHint: query.locationHint ?? null });
+  }
+  // Retain only the classification between requests. Never accumulate raw GitHub issue bodies.
+  group.eligible ||= classifyIssue(issue).eligible;
   groups.set(key, group);
 }

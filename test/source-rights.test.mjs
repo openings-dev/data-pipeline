@@ -1,8 +1,40 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { readRepositoryCatalog } from '../src/modules/catalog/catalog-repository.mjs';
+import { documentedSources, reviewedLicense } from '../src/modules/catalog/source-rights.mjs';
 import { buildStaticApiFiles } from '../src/modules/snapshot/static-api/build-static-api-files.mjs';
+
+test('the source review covers every active board and no held boards', async () => {
+  const read = async name => JSON.parse(await readFile(`src/modules/catalog/${name}.json`, 'utf8'));
+  const [{ sources, reviewedAt, verifiedAt }, active, held] = await Promise.all([
+    read('source-rights'), read('repositories'), read('held-repositories'),
+  ]);
+  assert.ok(Date.parse(verifiedAt) >= Date.parse(reviewedAt));
+  const names = entries => entries.map(e => e.repository.toLowerCase()).sort();
+  assert.deepEqual(names(sources), names(active.repositories));
+  assert.equal(new Set(names(sources)).size, sources.length);
+  assert.deepEqual(documentedSources(held.repositories), []);
+  for (const source of sources) {
+    const { repository, notice, licenseBlobSha } = source;
+    // Git hashes the blob header and the exact UTF-8 bytes, including trailing newlines.
+    const hash = createHash('sha1').update(`blob ${Buffer.byteLength(notice)}\0`).update(notice).digest('hex');
+    assert.equal(hash, licenseBlobSha, repository);
+    assert.equal(source.spdx, 'MIT', repository);
+    assert.equal(source.readmeExplicitMit, true, repository);
+    assert.match(source.readmeBlobSha, /^[a-f0-9]{40}$/u, repository);
+    const base = `https://github.com/${repository}`;
+    const branch = source.licenseUrl.split('/').at(-2);
+    const license = reviewedLicense(repository);
+    assert.equal(license?.sha, licenseBlobSha, repository);
+    assert.equal(source.licenseUrl, `${base}/blob/${branch}/${license.file}`);
+    assert.equal(source.licenseHistoryUrl, `${base}/commits/${branch}/${license.file}`);
+    assert.equal(source.readmeUrl, `${base}/blob/${branch}/README.md`);
+    assert.ok(notice.includes(source.copyrightLine), repository);
+    assert.ok(Date.parse(source.lastLicenseChangeAt) < Date.parse(source.earliestCurrentIssueCreatedAt), repository);
+  }
+});
 
 test('production catalog admits only the sixteen documented reuse sources', async () => {
  const catalog = await readRepositoryCatalog('src/modules/catalog/repositories.json');
@@ -22,8 +54,7 @@ test('static rebuild excludes unapproved shards before canonical selection and k
  assert.ok(jobs.every(x=>x.contentLicenses.some(l=>l.repository==='backend-br/vagas' && l.notice.includes('Permission is hereby granted'))));
 });
 
-test('adding an undocumented source to catalog input cannot activate it', async () => {
- const { documentedSources } = await import('../src/modules/catalog/source-rights.mjs');
+test('adding an undocumented source to catalog input cannot activate it', () => {
  assert.deepEqual(documentedSources([{repository:'unreviewed/jobs'}]), []);
  assert.equal(documentedSources([{repository:'BACKEND-BR/VAGAS'}]).length,1);
 });

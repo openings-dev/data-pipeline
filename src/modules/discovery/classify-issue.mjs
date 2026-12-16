@@ -27,7 +27,8 @@ export function classifyIssue(issue) {
   const url = typeof issue?.html_url === "string" ? issue.html_url : "";
   const labels = normalizeLabels(issue?.labels);
 
-  if (issue?.pull_request || issue?.state !== "open" || !title || !url) {
+  const id = /^https:\/\/github\.com\/[\w-]+\/[\w.-]+\/issues\/([1-9]\d*)$/u.exec(url)?.[1];
+  if (issue?.pull_request || issue?.state !== "open" || !title || !id || Number(id) !== issue.number) {
     return { eligible: false, points: 0, reasons: [], evidence: null };
   }
 
@@ -55,10 +56,8 @@ export function classifyIssue(issue) {
     reasons,
     evidence: eligible ? {
       number: issue.number,
-      title,
       url,
       updatedAt: issue.updated_at ?? null,
-      labels,
     } : null,
   };
 }

@@ -83,3 +83,25 @@ test("refuses to replace an existing monthly snapshot", () => {
     /immutable/u,
   );
 });
+
+test("all published months and the public index omit compensation and agree on report files", async () => {
+  const { readdir, readFile } = await import("node:fs/promises");
+  const directory = new URL("../reports/monthly/", import.meta.url);
+  const files = await readdir(directory);
+  const read = async name => {
+    const text = await readFile(new URL(name, directory), "utf8");
+    assert.doesNotMatch(text, /salar(?:y|ies|ial)|compensation|remunera|salário/iu, name);
+    return text;
+  };
+  const index = JSON.parse(await read("index.json"));
+  const reports = [];
+  for (const name of files.filter(file => /^\d{4}-\d{2}\.json$/u.test(file))) {
+    const report = JSON.parse(await read(name));
+    assert.equal(name, report.period + ".json");
+    assert.equal(await read(report.period + ".md"), renderMonthlyReportMarkdown(report));
+    reports.push(report);
+  }
+  assert.ok(reports.length > 0);
+  assert.deepEqual(buildMonthlyReportIndex(reports), index);
+  assert.deepEqual(files.sort(), ["index.json", ...index.reports.flatMap(item => [item.json, item.markdown])].sort());
+});

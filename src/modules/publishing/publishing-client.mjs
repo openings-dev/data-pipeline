@@ -36,7 +36,9 @@ export function createPublishingSender({
       nonce: createNonce(),
       body,
     });
-    const response = await fetchImpl(intakeUrl, { method: "POST", headers, body });
+    const response = await fetchImpl(intakeUrl, {
+      method: "POST", headers, body, redirect: "error", signal: AbortSignal.timeout(8000),
+    });
     return { status: response.status, retryAfter: response.headers.get("retry-after") };
   };
 }

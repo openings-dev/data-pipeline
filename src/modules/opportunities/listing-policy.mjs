@@ -1,3 +1,4 @@
+import { announcesClosure } from "./application-status.mjs";
 import { readFileSync } from "node:fs";
 import { applicationHashForUrl, digest, domainsOf, extractLinks, isShortLink } from "./application-links.mjs";
 
@@ -49,6 +50,7 @@ export async function assessListing(item, { now = new Date(), verifier = null, p
   for (const match of references.matchAll(/\b(?:[a-z\d-]{1,63}\.){1,15}[a-z]{2,63}\b/giu)) {
     if (domainsOf(match[0]).some(host => isBlocked(policy, "domains", host))) return hold("policy");
   }
+  if (announcesClosure(item)) return hold("unavailable");
   const links = extractLinks(text);
   const titleLinks = extractLinks(item.title);
   if (!links || !titleLinks) return hold("ambiguous");
