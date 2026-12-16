@@ -40,7 +40,7 @@ src/
     utils/
 scripts/
   build-opportunities.mjs
-  migrate-opportunities-snapshot.mjs
+  rebuild-static-api.mjs
   validate-repo.mjs
 snapshots/
   opportunities/           published static API and segmented snapshots
@@ -245,10 +245,6 @@ Validation checks:
 - snapshot JSON files stay under the configured line limit;
 - source modules stay under the configured line limit;
 - JavaScript modules parse successfully.
-
-## Migration Script
-
-`npm run migrate:snapshot` exists only for maintainers converting an old local monolithic snapshot into the segmented layout. New work must keep the segmented static API structure.
 
 ## Contributing
 

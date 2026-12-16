@@ -20,7 +20,6 @@ export function loadBuildConfig() {
       rootDir,
       repositoriesFile: resolve(rootDir, "src", "modules", "catalog", "repositories.json"),
       snapshotRootDir: resolve(rootDir, "snapshots", "opportunities"),
-      legacySnapshotFile: resolve(rootDir, "snapshots", "opportunities.json"),
     },
     github: {
       token: process.env.OPENINGS_GITHUB_TOKEN || process.env.GITHUB_TOKEN || "",
