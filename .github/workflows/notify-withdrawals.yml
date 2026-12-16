@@ -5,8 +5,7 @@ on:
     branches: [main]
     paths:
       - src/modules/catalog/repositories.json
-      - snapshots/opportunities/countries/br/**
-      - snapshots/opportunities/countries/pt/**
+      - snapshots/opportunities/countries/*/repositories/*.json
       - snapshots/opportunities/api/aliases.json
       - snapshots/opportunities/api/job-ids.json
   workflow_dispatch: {}
@@ -15,53 +14,94 @@ permissions:
   contents: read
 
 jobs:
-  notify:
+  inspect:
     if: >-
-      github.repository == 'openings-dev/data-pipeline' &&
-      github.ref == 'refs/heads/main' &&
+      github.repository == 'openings-dev/data-pipeline' && github.ref == 'refs/heads/main' &&
       (github.event_name == 'workflow_dispatch' ||
-       (github.event_name == 'push' && !github.event.deleted && !github.event.created))
+       (!github.event.forced && !github.event.deleted && !github.event.created))
     runs-on: ubuntu-latest
-    timeout-minutes: 5
-    environment: production
+    timeout-minutes: 8
+    outputs:
+      matched: ${{ steps.preview.outputs.matched }}
+      previous: ${{ steps.source.outputs.previous }}
+      hash: ${{ steps.source.outputs.hash }}
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - name: Read publisher rules and receipts without social credentials
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
+          repository: openings-dev/social-publisher
+          ref: main
           persist-credentials: false
-
-      - name: Validate snapshot and prepare event
-        id: event
-        shell: bash
+      - name: Read current source history
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          ref: main
+          path: dependencies/data-pipeline
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate source revisions
+        id: source
         env:
           BEFORE: ${{ github.event.before }}
         run: |
           set -euo pipefail
-          # A manual run compares the commit to itself for a no-op simulation.
           if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then BEFORE="$GITHUB_SHA"; fi
           [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ && "$BEFORE" =~ ^[0-9a-f]{40}$ ]]
           [[ "$BEFORE" != 0000000000000000000000000000000000000000 ]]
-          [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
-          hash=$(jq -er '.dataHash' snapshots/opportunities/api/manifest.json)
+          hash=$(git -C dependencies/data-pipeline show "$GITHUB_SHA:snapshots/opportunities/api/manifest.json" | jq -er '.dataHash')
           [[ "$hash" =~ ^[0-9a-f]{64}$ ]]
-          payload=$(jq -cn --arg sha "$GITHUB_SHA" --arg before "$BEFORE" --arg hash "$hash" '{
-            event_type: "openings_source_removed_v1",
+          printf 'previous=%s\nhash=%s\n' "$BEFORE" "$hash" >> "$GITHUB_OUTPUT"
+      - name: Match only the current change
+        id: preview
+        env:
+          BEFORE: ${{ steps.source.outputs.previous }}
+          HASH: ${{ steps.source.outputs.hash }}
+        run: |
+          node --input-type=module <<'JS'
+          import { eventPosts } from './src/cli/withdraw-posts.mjs';
+          import { appendFileSync } from 'node:fs';
+          const { GITHUB_SHA: sha, BEFORE, HASH, GITHUB_OUTPUT } = process.env;
+          const matches = eventPosts('repository_dispatch', {
+            repository: { full_name: 'openings-dev/social-publisher' },
+            action: 'openings_source_removed_v1',
             client_payload: {
-              schema_version: 1,
-              source_repository: "openings-dev/data-pipeline",
-              source_commit: $sha, previous_commit: $before,
-              data_hash: $hash, event_id: ("openings:data:" + $sha)
-            }
-          }')
-          printf 'payload=%s\n' "$payload" >> "$GITHUB_OUTPUT"
+              schema_version: 1, source_repository: 'openings-dev/data-pipeline',
+              source_commit: sha, previous_commit: BEFORE, data_hash: HASH, event_id: 'openings:data:' + sha,
+            },
+          }, 'closed');
+          console.log('Potential matches including closed issues:', matches.length);
+          appendFileSync(GITHUB_OUTPUT, 'matched=' + matches.length + '\n');
+          JS
 
+  notify:
+    needs: inspect
+    if: needs.inspect.outputs.matched > 0 || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    environment: production
+    steps:
       - name: Notify social publisher
-        shell: bash
         env:
           GH_TOKEN: ${{ secrets.SOCIAL_PUBLISHER_DISPATCH_TOKEN }}
-          PAYLOAD: ${{ steps.event.outputs.payload }}
+          BEFORE: ${{ needs.inspect.outputs.previous }}
+          HASH: ${{ needs.inspect.outputs.hash }}
         run: |
           set -euo pipefail
-          if ! gh api --method POST repos/openings-dev/social-publisher/dispatches --input - <<< "$PAYLOAD" >/dev/null 2>&1; then
-            echo "::error::Withdrawal notification failed. Re-run this job to retry."
-            exit 1
+          [[ "$BEFORE" =~ ^[0-9a-f]{40}$ && "$HASH" =~ ^[0-9a-f]{64}$ ]]
+          payload=$(jq -cn --arg sha "$GITHUB_SHA" --arg before "$BEFORE" --arg hash "$HASH" '{
+            event_type: "openings_source_removed_v1",
+            client_payload: {
+              schema_version: 1, source_repository: "openings-dev/data-pipeline",
+              source_commit: $sha, previous_commit: $before, data_hash: $hash, event_id: ("openings:data:" + $sha)
+            }
+          }')
+          code=unconfigured
+          if [[ -n "$GH_TOKEN" ]]; then
+            code=$(curl -sS --max-time 20 -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $GH_TOKEN" \
+              -H 'Content-Type: application/json' --data-binary "$payload" \
+              https://api.github.com/repos/openings-dev/social-publisher/dispatches) || code=unavailable
+          fi
+          if [[ "$code" != 204 ]]; then
+            echo "::warning::Publisher notification failed ($code). Check dispatch access before enabling withdrawals."
+            [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]] || exit 1
           fi
