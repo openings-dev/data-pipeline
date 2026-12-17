@@ -26,7 +26,7 @@ function blockedTarget(url, policy) {
     || policy.applicationHashes?.includes(applicationHashForUrl(url));
 }
 
-function blockedListing(item, policy) {
+export function blockedListing(item, policy = defaultPolicy) {
   const supported = [item.companyName, item.title?.split(/\s(?:-|—|\||@|at|na|no)\s/iu).at(-1)];
   return isBlocked(policy, "repositories", item.repository)
     || isBlocked(policy, "authors", item.author?.handle ?? item.author?.id)
