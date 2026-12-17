@@ -6,6 +6,7 @@ import { toFactualOpportunity } from "../opportunities/factual-opportunity.mjs";
 import { buildNewJobPublications } from "../publishing/job-publications.mjs";
 import { buildStaticApiFiles } from "../snapshot/static-api/build-static-api-files.mjs";
 import { walkFiles } from "./walk-files.mjs";
+import { measureSnapshot } from "./snapshot-budget.mjs";
 
 // Fail closed without printing any field values, contacts or job text to public logs.
 function verify(ok, surface) {
@@ -22,6 +23,8 @@ export function checkRecord(item, source) {
 }
 
 export async function validateFactualIndex(rootDir) {
+  const { files: count, bytes } = await measureSnapshot(resolve(rootDir, "snapshots"));
+  console.log("Checked snapshot budget: " + count + " files, " + bytes + " bytes");
   const root = resolve(rootDir, "snapshots/opportunities");
   const read = async path => JSON.parse(await readFile(resolve(root, path), "utf8"));
   const catalog = await readRepositoryCatalog(resolve(rootDir, "src/modules/catalog/repositories.json"));

@@ -1,4 +1,5 @@
 import { resolve } from "node:path";
+import { appendFile } from "node:fs/promises";
 
 import { createPublishingSender } from "../src/modules/publishing/publishing-client.mjs";
 import { dispatchPublishingOutbox } from "../src/modules/publishing/publishing-outbox.mjs";
@@ -15,3 +16,4 @@ const send = createPublishingSender({ endpoint, clientId, secret });
 const result = await dispatchPublishingOutbox(publications, send);
 await writeJsonIfChanged(outboxPath, { schemaVersion: 1, publications: result.remaining });
 console.log(`publishing-production: accepted=${result.accepted} pending=${result.remaining.length}`);
+if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, "accepted=" + result.accepted + "\n");

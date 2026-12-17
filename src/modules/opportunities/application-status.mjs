@@ -28,7 +28,7 @@ const closedDestination = /^(?:job-not-found|job-closed|job-expired|position-clo
 const unsafe = /(?:token|password|reset|unsubscribe|logout|confirm|secret|login|sign[-_]?in|oauth|authorize|senha)/iu;
 
 // Called only for supported HTTPS hosts. Inspect the path locally, then strip
-// all query parameters except a single simple vacancy identifier before HEAD.
+// all query parameters except a single simple vacancy identifier before probing.
 export function destinationHold(url, redirected) {
   if (url.protocol !== "https:") return "ambiguous";
   const path = decodeURIComponent(url.pathname).normalize("NFKC").toLowerCase();
@@ -48,4 +48,31 @@ export function destinationHold(url, redirected) {
     else hasId = true;
   }
   if (redirected && !applicationHashForUrl(url)) return "ambiguous";
+}
+
+const pageNotices = [
+  /^(?:this )?(?:job(?: posting)?|position|vacancy) (?:is |has been |has )?(?:no longer available|no longer accepting applications|filled|closed|expired|not found)$/u,
+  /^(?:we are )?no longer accepting applications(?: for this (?:position|job))?$/u,
+  /^(?:esta |essa )?vaga (?:foi |esta )?(?:encerrada|fechada|preenchida|expirada|indisponivel|nao encontrada|nao esta mais disponivel)$/u,
+  /^(?:as )?(?:inscricoes|candidaturas)(?: para esta vaga)? (?:foram |estao )?encerradas$/u,
+];
+
+export function closedPageHeading(value) {
+  return normalize(value).split(/\s+[-–—|]\s+/u).some(part =>
+    part === "applications closed" || pageNotices.some(pattern => pattern.test(part)));
+}
+
+// Date-only deadlines remain valid for the full UTC day. Reject guessed zones and rolled-over dates.
+const deadline = /^(\d{4}-\d{2}-\d{2})(?:T(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2}))?$/u;
+export function expiredPosting(job, url, now) {
+  if (typeof job?.validThrough !== "string") return false;
+  const date = deadline.exec(job.validThrough)?.[1];
+  if (!date || !Number.isFinite(Date.parse(date)) || new Date(date).toISOString().slice(0, 10) !== date) return false;
+  for (const reference of [job.url, job["@id"]]) {
+    if (reference === undefined) continue;
+    if (typeof reference !== "string" || !URL.canParse(reference, url)
+        || applicationHashForUrl(new URL(reference, url)) !== applicationHashForUrl(url)) return false;
+  }
+  const until = date === job.validThrough ? date + "T23:59:59.999Z" : job.validThrough;
+  return Date.parse(until) < new Date(now).getTime();
 }

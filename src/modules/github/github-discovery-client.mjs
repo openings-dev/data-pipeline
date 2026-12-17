@@ -1,5 +1,6 @@
 import { RateLimitError } from "../../shared/errors/rate-limit-error.mjs";
 import { requestGitHubJson } from "./github-request.mjs";
+import { createJsonBudget } from "./json-budget.mjs";
 
 function repositoryUrl(repository, suffix = "") {
   const [owner, name, ...extra] = String(repository).split("/");
@@ -29,9 +30,10 @@ function rateLimitFrom(headers) {
 export function createGitHubDiscoveryClient({ token, logger, fetcher = fetch }) {
   // Discovery is optional. Reserve capacity for collecting and checking active sources.
   let remaining = token ? 250 : 40;
+  const readJson = createJsonBudget(32 * 1024 * 1024);
   const request = (url, options = {}) => {
     if (remaining-- <= 0) throw new RateLimitError("Discovery request budget reached.", null, null);
-    return requestGitHubJson({ url, token, logger, fetcher, ...options });
+    return requestGitHubJson({ url, token, logger, fetcher, readJson, ...options });
   };
 
   return {

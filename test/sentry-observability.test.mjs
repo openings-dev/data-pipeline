@@ -109,6 +109,22 @@ test("uses one check-in id from start through completion", () => {
   assert.equal(typeof fake.calls.checkIns[1].checkIn.duration, "number");
 });
 
+test("the final step resumes the original check-in even if a later publication failed", () => {
+  const fake = createFakeSentry();
+  initializePipelineSentry(enabledConfig, fake.sdk);
+  const id = "1".repeat(32);
+  const startedAt = Date.now() - 1000;
+  assert.equal(finishSyncCheckIn("ok", { id: "invalid", startedAt }), null);
+  assert.equal(finishSyncCheckIn("ok", { id, startedAt: NaN }), null);
+  for (const status of ["ok", "error"]) {
+    const event = finishSyncCheckIn(status, { id, startedAt });
+    assert.equal(event.status, status);
+    assert.equal(event.checkInId, id);
+    assert.ok(event.duration >= 1);
+  }
+  assert.equal(fake.calls.checkIns.length, 2);
+});
+
 test("keeps exception context to repository ids, counts, outcome, environment, and release", () => {
   const fake = createFakeSentry();
   initializePipelineSentry(enabledConfig, fake.sdk);

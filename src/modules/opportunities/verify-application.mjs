@@ -1,6 +1,6 @@
 import { destinationHold } from "./application-status.mjs";
 import { Resolver } from "node:dns/promises";
-import { request } from "node:https";
+import { probeApplication } from "./application-probe.mjs";
 import { BlockList, isIPv4 } from "node:net";
 import { isCareerLink, isShortLink, publicLink } from "./application-links.mjs";
 
@@ -17,32 +17,14 @@ for (const range of [
 const publicIPv4 = address => isIPv4(address) && !denied.check(address);
 const ambiguous = { holdReason: "ambiguous" };
 
-function head(url, address) {
-  return new Promise((resolve, reject) => {
-    const req = request({
-      method: "HEAD", hostname: address, port: 443, servername: url.hostname, agent: false,
-      rejectUnauthorized: true, path: url.pathname + url.search, maxHeaderSize: 8192,
-      headers: { Host: url.hostname, "User-Agent": "Openings-Link-Check/1.0" },
-      signal: AbortSignal.timeout(3500),
-    }, response => {
-      resolve({ status: response.statusCode, location: response.headers.location });
-      response.destroy();
-    });
-    req.on("error", reject);
-    req.end();
-  });
-}
-
-// Never send a token, cookie or arbitrary query. Pin the TLS connection to the reviewed IP.
-// HEAD says whether an endpoint responds, not whether the employer is still hiring.
 export function createApplicationVerifier({
   resolve = hostname => new Resolver({ timeout: 1200, tries: 1 }).resolve4(hostname),
-  probe = head, budget = 100,
+  probe = probeApplication, budget = 100,
 } = {}) {
   const cache = new Map();
   const throttled = new Set();
   if (!Number.isSafeInteger(budget) || budget < 0 || budget > 100) throw new Error("Invalid probe budget");
-  return async function verify(initial, blocked) {
+  return async function verify(initial, blocked, now = new Date()) {
     let url = publicLink(initial);
     const seen = new Set();
     try {
@@ -60,10 +42,11 @@ export function createApplicationVerifier({
           budget--;
           const answers = await resolve(url.hostname);
           if (!answers.length || !answers.every(publicIPv4)) return ambiguous;
-          cache.set(url.href, await probe(url, answers[0]));
+          const { status, location, closed } = await probe(url, answers[0], now);
+          cache.set(url.href, { status, location, closed });
         }
-        const { status, location } = cache.get(url.href);
-        if (status === 410 || status === 404) return { holdReason: "unavailable" };
+        const { status, location, closed } = cache.get(url.href);
+        if (status === 410 || status === 404 || (status === 200 && closed)) return { holdReason: "unavailable" };
         if ([402, 429, 503].includes(status)) throttled.add(url.hostname);
         if (status === 200) return isShortLink(url) ? ambiguous : { url };
         if (![301, 302, 303, 307, 308].includes(status) || !location) return ambiguous;
