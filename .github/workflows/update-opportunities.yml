@@ -14,21 +14,31 @@ concurrency:
 
 jobs:
   update:
+    if: github.repository == 'openings-dev/data-pipeline' && github.ref == 'refs/heads/main' && github.event.repository.private == false
     runs-on: ubuntu-latest
     timeout-minutes: 25
     environment: production
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: "20"
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Start delivery monitor
+        id: monitor
+        env:
+          SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
+          SENTRY_ENVIRONMENT: production
+          SENTRY_MONITOR_SLUG: opportunities-sync
+          SENTRY_RELEASE: ${{ github.sha }}
+        run: node scripts/snapshot-monitor.mjs start
 
       - name: Validate repository
         run: npm run validate
@@ -39,16 +49,13 @@ jobs:
           MAX_ISSUES_PER_REPOSITORY: "100"
           MAX_REPOSITORIES: "0"
           REQUEST_DELAY_MS: "120"
-          SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
-          SENTRY_ENVIRONMENT: production
-          SENTRY_MONITOR_SLUG: opportunities-sync
-          SENTRY_RELEASE: ${{ github.sha }}
         run: npm run build:snapshot
 
       - name: Check public records and pending web publications
         run: npm run audit:index
 
       - name: Submit production publications
+        id: publications
         if: vars.PUBLISHING_PRODUCTION_ENABLED == 'true'
         env:
           PUBLISHING_ENDPOINT: ${{ secrets.PUBLISHING_ENDPOINT }}
@@ -101,6 +108,7 @@ jobs:
           exit 1
 
       - name: Notify social publisher after successful push
+        id: dispatch
         if: steps.snapshot.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ secrets.SOCIAL_PUBLISHER_DISPATCH_TOKEN }}
@@ -124,4 +132,24 @@ jobs:
               }
             }' | gh api --method POST repos/openings-dev/social-publisher/dispatches --input -; then
             echo "::warning::Social publisher notification failed; scheduled intake will process the committed snapshot."
+            echo "failed=true" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Check public routes and web queue
+        env:
+          ACCEPTED: ${{ steps.publications.outputs.accepted }}
+          PUBLISH_ENABLED: ${{ vars.PUBLISHING_PRODUCTION_ENABLED }}
+          DISPATCH_FAILED: ${{ steps.dispatch.outputs.failed }}
+        run: node scripts/check-live-index.mjs
+
+      - name: Finish delivery monitor
+        if: always() && steps.monitor.outcome == 'success'
+        env:
+          RUN_STATUS: ${{ job.status }}
+          CHECK_ID: ${{ steps.monitor.outputs.check_id }}
+          STARTED_AT: ${{ steps.monitor.outputs.started_at }}
+          SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
+          SENTRY_ENVIRONMENT: production
+          SENTRY_MONITOR_SLUG: opportunities-sync
+          SENTRY_RELEASE: ${{ github.sha }}
+        run: node scripts/snapshot-monitor.mjs finish

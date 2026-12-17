@@ -3,6 +3,7 @@ import { RateLimitError } from "../../shared/errors/rate-limit-error.mjs";
 import { reviewedLicense } from "../catalog/source-rights.mjs";
 import { activeWindowMs } from "../opportunities/listing-policy.mjs";
 import { createApplicationVerifier } from "../opportunities/verify-application.mjs";
+import { createJsonBudget } from "./json-budget.mjs";
 
 export class SourceHold extends Error {}
 export class IncompleteScan extends Error {}
@@ -18,6 +19,7 @@ export function createGitHubClient({
   const since = new Date(now.getTime() - activeWindowMs).toISOString();
   const perPage = Math.min(Math.max(maxIssuesPerRepository, 1), 100);
   let budget = token ? 650 : 50;
+  const readJson = createJsonBudget(64 * 1024 * 1024);
   async function get(repository, path = "") {
     if (budget-- <= 0) throw new IncompleteScan("GitHub request budget reached.");
     const response = await fetcher(new URL("https://api.github.com/repos/" + repository + path), {
@@ -31,7 +33,7 @@ export function createGitHubClient({
     }
     if ([404, 410, 451].includes(response.status)) return null;
     if (!response.ok) throw new IncompleteScan("GitHub provider unavailable.");
-    return { data: await response.json(), next: /rel="next"/u.test(response.headers.get("link") ?? "") };
+    return { data: await readJson(response), next: /rel="next"/u.test(response.headers.get("link") ?? "") };
   }
 
   return { now, snapshotRoot, verifier,

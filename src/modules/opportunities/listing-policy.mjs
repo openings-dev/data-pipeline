@@ -63,7 +63,7 @@ export async function assessListing(item, { now = new Date(), verifier = null, p
     if (!candidate) continue;
     if (!url) return hold("ambiguous");
     if (!verifier && isShortLink(url)) return hold("ambiguous");
-    const result = verifier ? await verifier(url, blocked) : { url };
+    const result = verifier ? await verifier(url, blocked, now) : { url };
     if (result.holdReason) return hold(result.holdReason);
     if (!result.url || isShortLink(result.url)) return hold("ambiguous");
     if (blocked(result.url)) return hold("policy");

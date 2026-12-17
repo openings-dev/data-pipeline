@@ -1,4 +1,5 @@
 import { RateLimitError } from "../../shared/errors/rate-limit-error.mjs";
+import { createJsonBudget } from "./json-budget.mjs";
 
 function buildHeaders(token) {
   return {
@@ -19,7 +20,7 @@ function isRateLimited(response) {
 }
 
 /**
- * @param {{url: URL; token: string; logger: ReturnType<import("../observability/logger.mjs").createLogger>; allowNotFound?: boolean; fetcher?: typeof fetch}} options
+ * @param {{url: URL; token: string; logger: ReturnType<import("../observability/logger.mjs").createLogger>; allowNotFound?: boolean; fetcher?: typeof fetch; readJson?: ReturnType<typeof createJsonBudget>}} options
  */
 export async function requestGitHubJson(options) {
   const { url, token, logger, fetcher = fetch, allowNotFound = false } = options;
@@ -50,7 +51,7 @@ export async function requestGitHubJson(options) {
   });
 
   return {
-    payload: await response.json(),
+    payload: await (options.readJson ?? createJsonBudget(8 * 1024 * 1024))(response),
     headers: response.headers,
     status: response.status,
   };

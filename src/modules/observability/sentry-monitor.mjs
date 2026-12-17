@@ -31,7 +31,13 @@ export function startSyncCheckIn() {
   return sentryState.checkInId;
 }
 
-export function finishSyncCheckIn(status) {
+export function finishSyncCheckIn(status, resume) {
+  if (resume && sentryState.sdk && sentryState.config && !sentryState.checkInId) {
+    if (!/^[a-f0-9]{32}$/iu.test(resume.id) || !Number.isSafeInteger(resume.startedAt)
+       || resume.startedAt <= 0 || resume.startedAt > Date.now()) return null;
+    sentryState.checkInId = resume.id;
+    sentryState.checkInStartedAt = resume.startedAt;
+  }
   if (!sentryState.sdk || !sentryState.config || !sentryState.checkInId) return null;
 
   const finishedCheckIn = {

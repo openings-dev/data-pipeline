@@ -157,7 +157,7 @@ test("a redirect to a closed notice, generic board, sign-in or missing destinati
   });
 });
 
-test("a successful HEAD needs a meaningful status and cannot use arbitrary parameters", async () => {
+test("a successful probe needs a meaningful status and cannot use arbitrary parameters", async () => {
   for (const status of [202, 204, 205, 206, 300, 304, 401, 451]) {
     assert.equal((await decision(final, check(async () => ({ status })))).holdReason, "ambiguous");
   }
