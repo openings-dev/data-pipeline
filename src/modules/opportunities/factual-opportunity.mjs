@@ -3,6 +3,7 @@ import { toPublicOpportunityId } from "../snapshot/static-api/opportunity-id.mjs
 import { canonicalCountry } from "./location-country.mjs";
 import { factualCompanyName, factualLocation, factualTaxonomy } from "./factual-fields.mjs";
 import { factualText, factualTitle } from "./factual-text.mjs";
+import { blockedListing } from "./listing-policy.mjs";
 import { normalizeDiscoveryOpportunity } from "./normalize-discovery-opportunity.mjs";
 
 const HOLD_REASONS = new Set(["expired", "unavailable", "policy", "ambiguous"]);
@@ -48,6 +49,8 @@ export function toFactualOpportunity(input) {
     const holdReason = HOLD_REASONS.has(input.holdReason) ? input.holdReason : "ambiguous";
     return { ...meta, publicationHold: true, holdReason };
   }
+  // Offline rebuilds retain identifiers but do not have the original issue body.
+  if (blockedListing(input)) return { ...meta, publicationHold: true, holdReason: "policy" };
   const item = normalizeDiscoveryOpportunity(input);
   const sourceLocation = canonicalCountry(item.sourceLocation?.country ?? item.country)
     ?? canonicalCountry("Global");

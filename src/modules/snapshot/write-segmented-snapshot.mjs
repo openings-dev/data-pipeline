@@ -77,10 +77,12 @@ export async function writeSegmentedSnapshot(snapshot) {
     }
   }
 
+  // The audit reconstructs time-dependent fields from this clock. Even if the
+  // counts are stable, changed pages must advance it. Keep true no-ops quiet.
   const changedGlobalIndex = await writeJsonIfChanged(
     snapshot.globalIndex.filePath,
     snapshot.globalIndex.payload,
-    SNAPSHOT_WRITE_OPTIONS,
+    changedFiles.length ? { maxLines: SNAPSHOT_WRITE_OPTIONS.maxLines } : SNAPSHOT_WRITE_OPTIONS,
   );
 
   if (changedGlobalIndex) {

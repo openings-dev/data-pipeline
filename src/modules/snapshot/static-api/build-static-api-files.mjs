@@ -23,6 +23,7 @@ function normalizeOpenItems(countrySnapshots, generatedAt, repositories) {
     const source = allowed.get(item.repository?.toLowerCase());
     if (!source || item.issueState !== "open" || item.publicationHold) continue;
     const safe = toFactualOpportunity(item);
+    if (safe.publicationHold) continue;
     if (source.excludedIssues?.some(entry => safe.sourceId === item.repository + "#" + entry.number)) continue;
     if (source.contentLicense) safe.contentLicenses = [source.contentLicense];
     itemsById.set(safe.id, safe);
