@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T15:41:12.481Z",
+  "generatedAt": "2026-12-18T21:28:19.030Z",
   "page": 1,
   "pageSize": 20,
   "nextPage": "api/pages/page-0002.json",
@@ -23,7 +23,7 @@
     "gh_cf06c6504f82d775581897a9",
     "gh_b782555b9a13ee7434712eae",
     "gh_f0692ed939e78a5d8f9d6d7c",
-    "gh_647031ec2d513e0e8c9e9cd7"
+    "gh_08a04b0801e201329254c81b"
   ],
   "items": [
     {
@@ -158,7 +158,7 @@
         "sourceCount": 1
       },
       "freshness": {
-        "ageDays": 1,
+        "ageDays": 2,
         "publishedAt": "2026-12-16T21:12:16Z",
         "status": "fresh"
       }
@@ -676,7 +676,7 @@
         "sourceCount": 1
       },
       "freshness": {
-        "ageDays": 8,
+        "ageDays": 9,
         "publishedAt": "2026-12-09T18:59:29Z",
         "status": "fresh"
       }
@@ -834,7 +834,7 @@
         "sourceCount": 2
       },
       "freshness": {
-        "ageDays": 8,
+        "ageDays": 9,
         "publishedAt": "2026-12-09T18:59:28Z",
         "status": "fresh"
       }
@@ -994,7 +994,7 @@
         "sourceCount": 2
       },
       "freshness": {
-        "ageDays": 8,
+        "ageDays": 9,
         "publishedAt": "2026-12-09T18:59:26Z",
         "status": "fresh"
       }
@@ -2295,7 +2295,7 @@
         "sourceCount": 1
       },
       "freshness": {
-        "ageDays": 23,
+        "ageDays": 24,
         "publishedAt": "2026-11-24T21:20:17Z",
         "status": "fresh"
       }
@@ -2431,7 +2431,7 @@
         "sourceCount": 1
       },
       "freshness": {
-        "ageDays": 26,
+        "ageDays": 27,
         "publishedAt": "2026-11-21T19:00:11Z",
         "status": "fresh"
       }
@@ -2690,15 +2690,15 @@
       }
     },
     {
-      "id": "gh_647031ec2d513e0e8c9e9cd7",
-      "sourceId": "dotnetdevbr/vagas#1084",
-      "repository": "dotnetdevbr/vagas",
+      "id": "gh_08a04b0801e201329254c81b",
+      "sourceId": "DevOps-Brasil/Vagas#507",
+      "repository": "DevOps-Brasil/Vagas",
       "factualVersion": 1,
       "issueState": "open",
-      "contentHash": "1ad043e6d938c2e3c2b6e641bc9f6fb4774cda13d987a1351d0ca75b7e89feee",
-      "createdAt": "2026-11-18T19:34:16Z",
-      "updatedAt": "2026-11-19T17:50:42Z",
-      "title": "Full Stack Senior",
+      "contentHash": "b32e81ccea3cb6c8b3061bb60719142f5a169905b5fd6d05fb931020af08d913",
+      "createdAt": "2026-11-18T13:25:35Z",
+      "updatedAt": "2026-11-18T13:50:10Z",
+      "title": "DevOps Pleno",
       "jobLocation": {
         "workModel": "remote",
         "remoteScope": "unspecified",
@@ -2707,75 +2707,72 @@
       },
       "taxonomy": {
         "areas": [
-          "backend",
-          "design",
-          "frontend",
-          "fullstack"
+          "devops-sre"
         ],
         "technologies": [
-          "dotnet",
-          "react"
+          "docker",
+          "kubernetes",
+          "postgres",
+          "redis"
         ],
         "seniority": [
+          "mid",
           "senior"
         ],
         "employmentTypes": [
-          "contractor",
-          "full-time"
+          "employee"
         ],
         "workModels": [
           "remote"
         ],
         "languages": []
       },
-      "excerpt": "Full Stack Senior · Remote · contractor / full-time · .NET, React",
-      "description": "Full Stack Senior · Remote · contractor / full-time · .NET, React\n\nSource and license notices\n\nSource: dotnetdevbr/vagas\nOriginal posting: https://github.com/dotnetdevbr/vagas/issues/1084\nLicense: MIT — https://github.com/dotnetdevbr/vagas/blob/75c1a77929dbe9dc7acc8119cee9c285b1052bc9/LICENSE\nMIT License\n\nCopyright (c) 2020 .NET Dev Brasil\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.",
+      "excerpt": "DevOps Pleno · Remote · employee · Docker, Kubernetes, PostgreSQL, Redis",
+      "description": "DevOps Pleno · Remote · employee · Docker, Kubernetes, PostgreSQL, Redis\n\nSource and license notices\n\nSource: DevOps-Brasil/Vagas\nOriginal posting: https://github.com/DevOps-Brasil/Vagas/issues/507\nLicense: MIT — https://github.com/DevOps-Brasil/Vagas/blob/5fd285756ac48a7ef74db505bc35f6d8deb546c4/LICENSE\nMIT License\n\nCopyright (c) 2017 DevOps-Brazil\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.",
       "sourceLocation": {
         "country": "Brazil",
         "countryCode": "BR",
         "region": "South America"
       },
       "tags": [
-        "backend",
-        "contractor",
-        "design",
-        "dotnet",
-        "frontend",
-        "full-time",
-        "fullstack",
-        "react",
+        "devops-sre",
+        "docker",
+        "employee",
+        "kubernetes",
+        "mid",
+        "postgres",
+        "redis",
         "remote",
         "senior"
       ],
       "sourceTags": [
-        "backend",
-        "contractor",
-        "design",
-        "dotnet",
-        "frontend",
-        "full-time",
-        "fullstack",
-        "react",
+        "devops-sre",
+        "docker",
+        "employee",
+        "kubernetes",
+        "mid",
+        "postgres",
+        "redis",
         "remote",
         "senior"
       ],
       "sourceType": "github-issue",
       "region": "South America",
       "country": "Brazil",
-      "repositoryUrl": "https://github.com/dotnetdevbr/vagas",
-      "url": "https://github.com/dotnetdevbr/vagas/issues/1084",
+      "repositoryUrl": "https://github.com/DevOps-Brasil/Vagas",
+      "url": "https://github.com/DevOps-Brasil/Vagas/issues/507",
       "author": {
-        "id": "milenachavesmasa",
-        "name": "milenachavesmasa",
-        "handle": "milenachavesmasa",
-        "avatarUrl": "https://github.com/milenachavesmasa.png?size=80"
+        "id": "gloriagalembeck",
+        "name": "gloriagalembeck",
+        "handle": "gloriagalembeck",
+        "avatarUrl": "https://github.com/gloriagalembeck.png?size=80"
       },
       "community": {
-        "id": "dotnetdevbr",
-        "name": "dotnetdevbr",
-        "repository": "dotnetdevbr/vagas",
-        "url": "https://github.com/dotnetdevbr/vagas",
-        "avatarUrl": "https://github.com/dotnetdevbr.png?size=80"
+        "id": "DevOps-Brasil",
+        "name": "DevOps-Brasil",
+        "repository": "DevOps-Brasil/Vagas",
+        "url": "https://github.com/DevOps-Brasil/Vagas",
+        "avatarUrl": "https://github.com/DevOps-Brasil.png?size=80"
       },
       "dataProvenance": {
         "location": "unknown",
@@ -2783,34 +2780,33 @@
         "seniority": "inferred",
         "workModel": "declared"
       },
-      "applicationHash": "d232e52c174474acf10b4edc2c867f9d9d4c702611e778349ae983ed04f5e972",
       "contentLicenses": [
         {
-          "repository": "dotnetdevbr/vagas",
+          "repository": "DevOps-Brasil/Vagas",
           "spdx": "MIT",
-          "licenseUrl": "https://github.com/dotnetdevbr/vagas/blob/75c1a77929dbe9dc7acc8119cee9c285b1052bc9/LICENSE",
-          "readmeUrl": "https://github.com/dotnetdevbr/vagas/blob/main/README.md",
+          "licenseUrl": "https://github.com/DevOps-Brasil/Vagas/blob/5fd285756ac48a7ef74db505bc35f6d8deb546c4/LICENSE",
+          "readmeUrl": "https://github.com/DevOps-Brasil/Vagas/blob/master/README.md",
           "reviewedAt": "2026-11-23",
           "basis": "MIT repository notice and explicit README licensing, assessed with GitHub Terms D.6; not universal employer authorization.",
-          "notice": "MIT License\n\nCopyright (c) 2020 .NET Dev Brasil\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+          "notice": "MIT License\n\nCopyright (c) 2017 DevOps-Brazil\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
         }
       ],
       "sources": [
         {
-          "id": "gh_647031ec2d513e0e8c9e9cd7",
-          "sourceId": "dotnetdevbr/vagas#1084",
-          "repository": "dotnetdevbr/vagas",
-          "repositoryUrl": "https://github.com/dotnetdevbr/vagas",
-          "url": "https://github.com/dotnetdevbr/vagas/issues/1084",
-          "contentHash": "1ad043e6d938c2e3c2b6e641bc9f6fb4774cda13d987a1351d0ca75b7e89feee",
-          "createdAt": "2026-11-18T19:34:16Z",
-          "updatedAt": "2026-11-19T17:50:42Z",
+          "id": "gh_08a04b0801e201329254c81b",
+          "sourceId": "DevOps-Brasil/Vagas#507",
+          "repository": "DevOps-Brasil/Vagas",
+          "repositoryUrl": "https://github.com/DevOps-Brasil/Vagas",
+          "url": "https://github.com/DevOps-Brasil/Vagas/issues/507",
+          "contentHash": "b32e81ccea3cb6c8b3061bb60719142f5a169905b5fd6d05fb931020af08d913",
+          "createdAt": "2026-11-18T13:25:35Z",
+          "updatedAt": "2026-11-18T13:50:10Z",
           "community": {
-            "id": "dotnetdevbr",
-            "name": "dotnetdevbr",
-            "repository": "dotnetdevbr/vagas",
-            "url": "https://github.com/dotnetdevbr/vagas",
-            "avatarUrl": "https://github.com/dotnetdevbr.png?size=80"
+            "id": "DevOps-Brasil",
+            "name": "DevOps-Brasil",
+            "repository": "DevOps-Brasil/Vagas",
+            "url": "https://github.com/DevOps-Brasil/Vagas",
+            "avatarUrl": "https://github.com/DevOps-Brasil.png?size=80"
           }
         }
       ],
@@ -2818,8 +2814,8 @@
         "sourceCount": 1
       },
       "freshness": {
-        "ageDays": 29,
-        "publishedAt": "2026-11-18T19:34:16Z",
+        "ageDays": 30,
+        "publishedAt": "2026-11-18T13:25:35Z",
         "status": "fresh"
       }
     }
