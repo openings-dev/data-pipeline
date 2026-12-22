@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T09:44:01.278Z",
+  "generatedAt": "2026-12-22T18:34:26.526Z",
   "page": 1,
   "pageSize": 20,
   "nextPage": "api/pages/page-0002.json",
@@ -7,7 +7,6 @@
     "gh_c0d2ff9c8abdd704da68ba12",
     "gh_f31f8f6d35a81c868c32372d",
     "gh_4508e5ab9cd7a82fe5d23bb2",
-    "gh_3d99fc3b2221d4098d2aaa5e",
     "gh_407f62ff661f38ddb4b67cc1",
     "gh_6660a7ab1673b5eea11a5590",
     "gh_d9525d7c9c427ea7fdd16243",
@@ -23,7 +22,8 @@
     "gh_cf06c6504f82d775581897a9",
     "gh_b782555b9a13ee7434712eae",
     "gh_f0692ed939e78a5d8f9d6d7c",
-    "gh_647031ec2d513e0e8c9e9cd7"
+    "gh_647031ec2d513e0e8c9e9cd7",
+    "gh_08a04b0801e201329254c81b"
   ],
   "items": [
     {
@@ -417,127 +417,8 @@
         "sourceCount": 1
       },
       "freshness": {
-        "ageDays": 7,
+        "ageDays": 8,
         "publishedAt": "2026-12-14T13:49:16Z",
-        "status": "fresh"
-      }
-    },
-    {
-      "id": "gh_3d99fc3b2221d4098d2aaa5e",
-      "sourceId": "phpdevbr/vagas#1337",
-      "repository": "phpdevbr/vagas",
-      "factualVersion": 1,
-      "issueState": "open",
-      "contentHash": "53c5dd0ae2a25b0a7cfb02ce9c89d932f92d7dadfd4faf921210e4744f35cf0b",
-      "createdAt": "2026-12-10T14:48:01Z",
-      "updatedAt": "2026-12-10T14:51:54Z",
-      "title": "Desenvolvedor PHP Pleno",
-      "jobLocation": {
-        "country": "Brazil",
-        "countryCode": "BR",
-        "region": "South America",
-        "city": "São Paulo",
-        "subdivision": "SP",
-        "workModel": "on-site",
-        "remoteScope": "unspecified",
-        "displayText": "São Paulo, SP · On-site",
-        "confidence": "explicit"
-      },
-      "taxonomy": {
-        "areas": [],
-        "technologies": [
-          "php"
-        ],
-        "seniority": [
-          "mid"
-        ],
-        "employmentTypes": [
-          "contractor"
-        ],
-        "workModels": [
-          "on-site"
-        ],
-        "languages": []
-      },
-      "excerpt": "Desenvolvedor PHP Pleno · São Paulo, SP · On-site · contractor · PHP",
-      "description": "Desenvolvedor PHP Pleno · São Paulo, SP · On-site · contractor · PHP\n\nSource and license notices\n\nSource: phpdevbr/vagas\nOriginal posting: https://github.com/phpdevbr/vagas/issues/1337\nLicense: MIT — https://github.com/phpdevbr/vagas/blob/5bf2eb4ae94999644f890ab6180399ceaafba6bc/LICENSE\nThe MIT License (MIT)\n\nCopyright (c) 2016 - current phpdevbr and frontendbr\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.",
-      "sourceLocation": {
-        "country": "Brazil",
-        "countryCode": "BR",
-        "region": "South America"
-      },
-      "tags": [
-        "contractor",
-        "mid",
-        "on-site",
-        "php"
-      ],
-      "sourceTags": [
-        "contractor",
-        "mid",
-        "on-site",
-        "php"
-      ],
-      "sourceType": "github-issue",
-      "region": "South America",
-      "country": "Brazil",
-      "repositoryUrl": "https://github.com/phpdevbr/vagas",
-      "url": "https://github.com/phpdevbr/vagas/issues/1337",
-      "author": {
-        "id": "thaiscamposB2L",
-        "name": "thaiscamposB2L",
-        "handle": "thaiscamposB2L",
-        "avatarUrl": "https://github.com/thaiscamposB2L.png?size=80"
-      },
-      "community": {
-        "id": "phpdevbr",
-        "name": "phpdevbr",
-        "repository": "phpdevbr/vagas",
-        "url": "https://github.com/phpdevbr/vagas",
-        "avatarUrl": "https://github.com/phpdevbr.png?size=80"
-      },
-      "dataProvenance": {
-        "location": "declared",
-        "salary": "unknown",
-        "seniority": "inferred",
-        "workModel": "declared"
-      },
-      "contentLicenses": [
-        {
-          "repository": "phpdevbr/vagas",
-          "spdx": "MIT",
-          "licenseUrl": "https://github.com/phpdevbr/vagas/blob/5bf2eb4ae94999644f890ab6180399ceaafba6bc/LICENSE",
-          "readmeUrl": "https://github.com/phpdevbr/vagas/blob/master/README.md",
-          "reviewedAt": "2026-11-23",
-          "basis": "MIT repository notice and explicit README licensing, assessed with GitHub Terms D.6; not universal employer authorization.",
-          "notice": "The MIT License (MIT)\n\nCopyright (c) 2016 - current phpdevbr and frontendbr\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
-        }
-      ],
-      "sources": [
-        {
-          "id": "gh_3d99fc3b2221d4098d2aaa5e",
-          "sourceId": "phpdevbr/vagas#1337",
-          "repository": "phpdevbr/vagas",
-          "repositoryUrl": "https://github.com/phpdevbr/vagas",
-          "url": "https://github.com/phpdevbr/vagas/issues/1337",
-          "contentHash": "53c5dd0ae2a25b0a7cfb02ce9c89d932f92d7dadfd4faf921210e4744f35cf0b",
-          "createdAt": "2026-12-10T14:48:01Z",
-          "updatedAt": "2026-12-10T14:51:54Z",
-          "community": {
-            "id": "phpdevbr",
-            "name": "phpdevbr",
-            "repository": "phpdevbr/vagas",
-            "url": "https://github.com/phpdevbr/vagas",
-            "avatarUrl": "https://github.com/phpdevbr.png?size=80"
-          }
-        }
-      ],
-      "deduplication": {
-        "sourceCount": 1
-      },
-      "freshness": {
-        "ageDays": 11,
-        "publishedAt": "2026-12-10T14:48:01Z",
         "status": "fresh"
       }
     },
@@ -1149,7 +1030,7 @@
         "sourceCount": 1
       },
       "freshness": {
-        "ageDays": 13,
+        "ageDays": 14,
         "publishedAt": "2026-12-08T14:43:41Z",
         "status": "fresh"
       }
@@ -1271,7 +1152,7 @@
         "sourceCount": 1
       },
       "freshness": {
-        "ageDays": 17,
+        "ageDays": 18,
         "publishedAt": "2026-12-04T13:33:46Z",
         "status": "fresh"
       }
@@ -1555,7 +1436,7 @@
         "sourceCount": 1
       },
       "freshness": {
-        "ageDays": 19,
+        "ageDays": 20,
         "publishedAt": "2026-12-02T14:44:41Z",
         "status": "fresh"
       }
@@ -1710,7 +1591,7 @@
         "sourceCount": 1
       },
       "freshness": {
-        "ageDays": 20,
+        "ageDays": 21,
         "publishedAt": "2026-12-01T14:44:53Z",
         "status": "fresh"
       }
@@ -1891,7 +1772,7 @@
         "sourceCount": 2
       },
       "freshness": {
-        "ageDays": 20,
+        "ageDays": 21,
         "publishedAt": "2026-12-01T14:39:16Z",
         "status": "fresh"
       }
@@ -2037,7 +1918,7 @@
         "sourceCount": 1
       },
       "freshness": {
-        "ageDays": 22,
+        "ageDays": 23,
         "publishedAt": "2026-11-29T14:46:19Z",
         "status": "fresh"
       }
@@ -2050,7 +1931,7 @@
       "issueState": "open",
       "contentHash": "282750b5d9dbc33d3cab8ae159fd67114eec3685d6bbe825fa03a8aad329a0a2",
       "createdAt": "2026-11-28T22:20:02Z",
-      "updatedAt": "2026-12-03T13:06:53Z",
+      "updatedAt": "2026-12-22T17:33:56Z",
       "title": "Angular Frontend Developer Pleno",
       "jobLocation": {
         "country": "Brazil",
@@ -2154,7 +2035,7 @@
           "url": "https://github.com/frontendbr/vagas/issues/8577",
           "contentHash": "282750b5d9dbc33d3cab8ae159fd67114eec3685d6bbe825fa03a8aad329a0a2",
           "createdAt": "2026-11-28T22:20:02Z",
-          "updatedAt": "2026-12-03T13:06:53Z",
+          "updatedAt": "2026-12-22T17:33:56Z",
           "community": {
             "id": "frontendbr",
             "name": "frontendbr",
@@ -2820,6 +2701,136 @@
       "freshness": {
         "ageDays": 33,
         "publishedAt": "2026-11-18T19:34:16Z",
+        "status": "aging"
+      }
+    },
+    {
+      "id": "gh_08a04b0801e201329254c81b",
+      "sourceId": "DevOps-Brasil/Vagas#507",
+      "repository": "DevOps-Brasil/Vagas",
+      "factualVersion": 1,
+      "issueState": "open",
+      "contentHash": "b32e81ccea3cb6c8b3061bb60719142f5a169905b5fd6d05fb931020af08d913",
+      "createdAt": "2026-11-18T13:25:35Z",
+      "updatedAt": "2026-11-18T13:50:10Z",
+      "title": "DevOps Pleno",
+      "jobLocation": {
+        "workModel": "remote",
+        "remoteScope": "unspecified",
+        "displayText": "Remote",
+        "confidence": "explicit"
+      },
+      "taxonomy": {
+        "areas": [
+          "devops-sre"
+        ],
+        "technologies": [
+          "docker",
+          "kubernetes",
+          "postgres",
+          "redis"
+        ],
+        "seniority": [
+          "mid",
+          "senior"
+        ],
+        "employmentTypes": [
+          "employee"
+        ],
+        "workModels": [
+          "remote"
+        ],
+        "languages": []
+      },
+      "excerpt": "DevOps Pleno · Remote · employee · Docker, Kubernetes, PostgreSQL, Redis",
+      "description": "DevOps Pleno · Remote · employee · Docker, Kubernetes, PostgreSQL, Redis\n\nSource and license notices\n\nSource: DevOps-Brasil/Vagas\nOriginal posting: https://github.com/DevOps-Brasil/Vagas/issues/507\nLicense: MIT — https://github.com/DevOps-Brasil/Vagas/blob/5fd285756ac48a7ef74db505bc35f6d8deb546c4/LICENSE\nMIT License\n\nCopyright (c) 2017 DevOps-Brazil\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.",
+      "sourceLocation": {
+        "country": "Brazil",
+        "countryCode": "BR",
+        "region": "South America"
+      },
+      "tags": [
+        "devops-sre",
+        "docker",
+        "employee",
+        "kubernetes",
+        "mid",
+        "postgres",
+        "redis",
+        "remote",
+        "senior"
+      ],
+      "sourceTags": [
+        "devops-sre",
+        "docker",
+        "employee",
+        "kubernetes",
+        "mid",
+        "postgres",
+        "redis",
+        "remote",
+        "senior"
+      ],
+      "sourceType": "github-issue",
+      "region": "South America",
+      "country": "Brazil",
+      "repositoryUrl": "https://github.com/DevOps-Brasil/Vagas",
+      "url": "https://github.com/DevOps-Brasil/Vagas/issues/507",
+      "author": {
+        "id": "gloriagalembeck",
+        "name": "gloriagalembeck",
+        "handle": "gloriagalembeck",
+        "avatarUrl": "https://github.com/gloriagalembeck.png?size=80"
+      },
+      "community": {
+        "id": "DevOps-Brasil",
+        "name": "DevOps-Brasil",
+        "repository": "DevOps-Brasil/Vagas",
+        "url": "https://github.com/DevOps-Brasil/Vagas",
+        "avatarUrl": "https://github.com/DevOps-Brasil.png?size=80"
+      },
+      "dataProvenance": {
+        "location": "unknown",
+        "salary": "unknown",
+        "seniority": "inferred",
+        "workModel": "declared"
+      },
+      "contentLicenses": [
+        {
+          "repository": "DevOps-Brasil/Vagas",
+          "spdx": "MIT",
+          "licenseUrl": "https://github.com/DevOps-Brasil/Vagas/blob/5fd285756ac48a7ef74db505bc35f6d8deb546c4/LICENSE",
+          "readmeUrl": "https://github.com/DevOps-Brasil/Vagas/blob/master/README.md",
+          "reviewedAt": "2026-11-23",
+          "basis": "MIT repository notice and explicit README licensing, assessed with GitHub Terms D.6; not universal employer authorization.",
+          "notice": "MIT License\n\nCopyright (c) 2017 DevOps-Brazil\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+        }
+      ],
+      "sources": [
+        {
+          "id": "gh_08a04b0801e201329254c81b",
+          "sourceId": "DevOps-Brasil/Vagas#507",
+          "repository": "DevOps-Brasil/Vagas",
+          "repositoryUrl": "https://github.com/DevOps-Brasil/Vagas",
+          "url": "https://github.com/DevOps-Brasil/Vagas/issues/507",
+          "contentHash": "b32e81ccea3cb6c8b3061bb60719142f5a169905b5fd6d05fb931020af08d913",
+          "createdAt": "2026-11-18T13:25:35Z",
+          "updatedAt": "2026-11-18T13:50:10Z",
+          "community": {
+            "id": "DevOps-Brasil",
+            "name": "DevOps-Brasil",
+            "repository": "DevOps-Brasil/Vagas",
+            "url": "https://github.com/DevOps-Brasil/Vagas",
+            "avatarUrl": "https://github.com/DevOps-Brasil.png?size=80"
+          }
+        }
+      ],
+      "deduplication": {
+        "sourceCount": 1
+      },
+      "freshness": {
+        "ageDays": 34,
+        "publishedAt": "2026-11-18T13:25:35Z",
         "status": "aging"
       }
     }

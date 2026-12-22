@@ -1,7 +1,18 @@
 {
-  "generatedAt": "2026-12-22T09:44:01.278Z",
+  "generatedAt": "2026-12-22T18:34:26.526Z",
   "retentionDays": 30,
   "runs": [
+    {
+      "startedAt": "2026-12-22T18:33:59.832Z",
+      "completedAt": "2026-12-22T18:34:26.526Z",
+      "durationMs": 26694,
+      "outcome": "healthy",
+      "communities": 16,
+      "successful": 16,
+      "failed": 0,
+      "noOpenings": 8,
+      "openOpportunities": 46
+    },
     {
       "startedAt": "2026-12-22T09:43:34.192Z",
       "completedAt": "2026-12-22T09:44:01.278Z",
@@ -804,26 +815,15 @@
       "failed": 0,
       "noOpenings": 80,
       "openOpportunities": 670
-    },
-    {
-      "startedAt": "2026-11-22T10:33:12.843Z",
-      "completedAt": "2026-11-22T10:34:43.097Z",
-      "durationMs": 90254,
-      "outcome": "healthy",
-      "communities": 187,
-      "successful": 187,
-      "failed": 0,
-      "noOpenings": 79,
-      "openOpportunities": 672
     }
   ],
   "days": [
     {
       "date": "2026-12-22",
-      "runs": 2,
+      "runs": 3,
       "partialRuns": 0,
       "failedCommunityRuns": 0,
-      "latestOpenOpportunities": 47
+      "latestOpenOpportunities": 46
     },
     {
       "date": "2026-12-21",
@@ -1030,7 +1030,7 @@
     },
     {
       "date": "2026-11-22",
-      "runs": 2,
+      "runs": 1,
       "partialRuns": 0,
       "failedCommunityRuns": 0,
       "latestOpenOpportunities": 670
