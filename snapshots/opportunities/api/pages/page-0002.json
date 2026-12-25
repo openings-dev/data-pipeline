@@ -1,11 +1,12 @@
 {
-  "generatedAt": "2026-12-25T00:59:41.064Z",
+  "generatedAt": "2026-12-25T09:43:28.146Z",
   "page": 2,
   "pageSize": 20,
   "nextPage": "api/pages/page-0003.json",
   "ids": [
     "gh_03e726cf5392a612dc1d5a58",
     "gh_515d7b3354e1b4d68735ca73",
+    "gh_adc1c777e4f9cf6aec97e6b6",
     "gh_0031fc7e9077d48cbb294ce8",
     "gh_7a5fc9ff59c7e6ba5641e90f",
     "gh_e89ac86ac916c54d8013da27",
@@ -22,8 +23,7 @@
     "gh_ab7a8bff64dbf3837743eded",
     "gh_86cb84e98756a8403eaeaec8",
     "gh_9290a07f89c16178fce65e05",
-    "gh_cb2ee2711308cdd4a5a45c69",
-    "gh_2d9849eace549284f519bf16"
+    "gh_cb2ee2711308cdd4a5a45c69"
   ],
   "items": [
     {
@@ -330,6 +330,159 @@
       "freshness": {
         "ageDays": 37,
         "publishedAt": "2026-11-17T18:19:23Z",
+        "status": "aging"
+      }
+    },
+    {
+      "id": "gh_adc1c777e4f9cf6aec97e6b6",
+      "sourceId": "dotnetdevbr/vagas#1083",
+      "repository": "dotnetdevbr/vagas",
+      "factualVersion": 1,
+      "issueState": "open",
+      "contentHash": "efbedec85e21adf54582fc3b458c2e4e2e4a2f1b26f672f35fde9e157febb48a",
+      "createdAt": "2026-11-17T13:21:59Z",
+      "updatedAt": "2026-11-17T19:30:13Z",
+      "title": "Desenvolvedor Full Stack Senior React .NET Soluções",
+      "jobLocation": {
+        "workModel": "hybrid",
+        "remoteScope": "unspecified",
+        "displayText": "Hybrid",
+        "confidence": "explicit"
+      },
+      "taxonomy": {
+        "areas": [
+          "backend",
+          "frontend",
+          "fullstack"
+        ],
+        "technologies": [
+          "aws",
+          "azure",
+          "docker",
+          "dotnet",
+          "mongodb",
+          "postgres",
+          "react"
+        ],
+        "seniority": [
+          "principal",
+          "senior"
+        ],
+        "employmentTypes": [
+          "employee",
+          "full-time"
+        ],
+        "workModels": [
+          "hybrid"
+        ],
+        "languages": [
+          "en"
+        ]
+      },
+      "excerpt": "Desenvolvedor Full Stack Senior React .NET Soluções · Hybrid · employee / full-time · AWS, Azure, Docker, .NET, MongoDB, PostgreSQL, React",
+      "description": "Desenvolvedor Full Stack Senior React .NET Soluções · Hybrid · employee / full-time · AWS, Azure, Docker, .NET, MongoDB, PostgreSQL, React\n\nSource and license notices\n\nSource: dotnetdevbr/vagas\nOriginal posting: https://github.com/dotnetdevbr/vagas/issues/1083\nLicense: MIT — https://github.com/dotnetdevbr/vagas/blob/75c1a77929dbe9dc7acc8119cee9c285b1052bc9/LICENSE\nMIT License\n\nCopyright (c) 2020 .NET Dev Brasil\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.",
+      "sourceLocation": {
+        "country": "Brazil",
+        "countryCode": "BR",
+        "region": "South America"
+      },
+      "tags": [
+        "aws",
+        "azure",
+        "backend",
+        "docker",
+        "dotnet",
+        "employee",
+        "en",
+        "frontend",
+        "full-time",
+        "fullstack",
+        "hybrid",
+        "mongodb",
+        "postgres",
+        "principal",
+        "react",
+        "senior"
+      ],
+      "sourceTags": [
+        "aws",
+        "azure",
+        "backend",
+        "docker",
+        "dotnet",
+        "employee",
+        "en",
+        "frontend",
+        "full-time",
+        "fullstack",
+        "hybrid",
+        "mongodb",
+        "postgres",
+        "principal",
+        "react",
+        "senior"
+      ],
+      "sourceType": "github-issue",
+      "region": "South America",
+      "country": "Brazil",
+      "repositoryUrl": "https://github.com/dotnetdevbr/vagas",
+      "url": "https://github.com/dotnetdevbr/vagas/issues/1083",
+      "author": {
+        "id": "yassobral",
+        "name": "yassobral",
+        "handle": "yassobral",
+        "avatarUrl": "https://github.com/yassobral.png?size=80"
+      },
+      "community": {
+        "id": "dotnetdevbr",
+        "name": "dotnetdevbr",
+        "repository": "dotnetdevbr/vagas",
+        "url": "https://github.com/dotnetdevbr/vagas",
+        "avatarUrl": "https://github.com/dotnetdevbr.png?size=80"
+      },
+      "dataProvenance": {
+        "location": "unknown",
+        "salary": "unknown",
+        "seniority": "inferred",
+        "workModel": "declared"
+      },
+      "applicationHash": "7e52b83a951f27763f44d8723787423831bdf2dc11deb8e5b7c3b5bb116c47fe",
+      "contentLicenses": [
+        {
+          "repository": "dotnetdevbr/vagas",
+          "spdx": "MIT",
+          "licenseUrl": "https://github.com/dotnetdevbr/vagas/blob/75c1a77929dbe9dc7acc8119cee9c285b1052bc9/LICENSE",
+          "readmeUrl": "https://github.com/dotnetdevbr/vagas/blob/main/README.md",
+          "reviewedAt": "2026-11-23",
+          "basis": "MIT repository notice and explicit README licensing, assessed with GitHub Terms D.6; not universal employer authorization.",
+          "notice": "MIT License\n\nCopyright (c) 2020 .NET Dev Brasil\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+        }
+      ],
+      "sources": [
+        {
+          "id": "gh_adc1c777e4f9cf6aec97e6b6",
+          "sourceId": "dotnetdevbr/vagas#1083",
+          "repository": "dotnetdevbr/vagas",
+          "repositoryUrl": "https://github.com/dotnetdevbr/vagas",
+          "url": "https://github.com/dotnetdevbr/vagas/issues/1083",
+          "contentHash": "efbedec85e21adf54582fc3b458c2e4e2e4a2f1b26f672f35fde9e157febb48a",
+          "createdAt": "2026-11-17T13:21:59Z",
+          "updatedAt": "2026-11-17T19:30:13Z",
+          "community": {
+            "id": "dotnetdevbr",
+            "name": "dotnetdevbr",
+            "repository": "dotnetdevbr/vagas",
+            "url": "https://github.com/dotnetdevbr/vagas",
+            "avatarUrl": "https://github.com/dotnetdevbr.png?size=80"
+          }
+        }
+      ],
+      "deduplication": {
+        "sourceCount": 1
+      },
+      "freshness": {
+        "ageDays": 37,
+        "publishedAt": "2026-11-17T13:21:59Z",
         "status": "aging"
       }
     },
@@ -2654,136 +2807,6 @@
       "freshness": {
         "ageDays": 184,
         "publishedAt": "2026-06-23T19:07:13Z",
-        "status": "stale"
-      }
-    },
-    {
-      "id": "gh_2d9849eace549284f519bf16",
-      "sourceId": "backend-br/vagas#12245",
-      "repository": "backend-br/vagas",
-      "factualVersion": 1,
-      "issueState": "open",
-      "contentHash": "c55474b45116f4814e98970eee59fa3a56f57d2417e543c6348bd9d25283d6c1",
-      "createdAt": "2026-05-25T16:54:47Z",
-      "updatedAt": "2026-12-24T16:59:26Z",
-      "title": "Full Stack Engineer React",
-      "jobLocation": {
-        "workModel": "remote",
-        "remoteScope": "global",
-        "displayText": "Remote worldwide",
-        "confidence": "explicit"
-      },
-      "taxonomy": {
-        "areas": [
-          "backend",
-          "frontend",
-          "fullstack"
-        ],
-        "technologies": [
-          "aws",
-          "dotnet",
-          "react"
-        ],
-        "seniority": [
-          "principal"
-        ],
-        "employmentTypes": [],
-        "workModels": [
-          "remote"
-        ],
-        "languages": [
-          "en"
-        ]
-      },
-      "excerpt": "Full Stack Engineer React · Remote worldwide · AWS, .NET, React",
-      "description": "Full Stack Engineer React · Remote worldwide · AWS, .NET, React\n\nSource and license notices\n\nSource: backend-br/vagas\nOriginal posting: https://github.com/backend-br/vagas/issues/12245\nLicense: MIT — https://github.com/backend-br/vagas/blob/2f2261a3ade80734f267353adfe45ac82fe4979c/LICENSE\nMIT License\n\nCopyright (c) 2017-2026 Back-End Brasil\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.",
-      "sourceLocation": {
-        "country": "Brazil",
-        "countryCode": "BR",
-        "region": "South America"
-      },
-      "tags": [
-        "aws",
-        "backend",
-        "dotnet",
-        "en",
-        "frontend",
-        "fullstack",
-        "principal",
-        "react",
-        "remote"
-      ],
-      "sourceTags": [
-        "aws",
-        "backend",
-        "dotnet",
-        "en",
-        "frontend",
-        "fullstack",
-        "principal",
-        "react",
-        "remote"
-      ],
-      "sourceType": "github-issue",
-      "region": "South America",
-      "country": "Brazil",
-      "repositoryUrl": "https://github.com/backend-br/vagas",
-      "url": "https://github.com/backend-br/vagas/issues/12245",
-      "author": {
-        "id": "Claudiaantunesdelima",
-        "name": "Claudiaantunesdelima",
-        "handle": "Claudiaantunesdelima",
-        "avatarUrl": "https://github.com/Claudiaantunesdelima.png?size=80"
-      },
-      "community": {
-        "id": "backend-br",
-        "name": "backend-br",
-        "repository": "backend-br/vagas",
-        "url": "https://github.com/backend-br/vagas",
-        "avatarUrl": "https://github.com/backend-br.png?size=80"
-      },
-      "dataProvenance": {
-        "location": "unknown",
-        "salary": "unknown",
-        "seniority": "inferred",
-        "workModel": "declared"
-      },
-      "contentLicenses": [
-        {
-          "repository": "backend-br/vagas",
-          "spdx": "MIT",
-          "licenseUrl": "https://github.com/backend-br/vagas/blob/2f2261a3ade80734f267353adfe45ac82fe4979c/LICENSE",
-          "readmeUrl": "https://github.com/backend-br/vagas/blob/main/README.md",
-          "reviewedAt": "2026-11-23",
-          "basis": "MIT repository notice and explicit README licensing, assessed with GitHub Terms D.6; not universal employer authorization.",
-          "notice": "MIT License\n\nCopyright (c) 2017-2026 Back-End Brasil\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
-        }
-      ],
-      "sources": [
-        {
-          "id": "gh_2d9849eace549284f519bf16",
-          "sourceId": "backend-br/vagas#12245",
-          "repository": "backend-br/vagas",
-          "repositoryUrl": "https://github.com/backend-br/vagas",
-          "url": "https://github.com/backend-br/vagas/issues/12245",
-          "contentHash": "c55474b45116f4814e98970eee59fa3a56f57d2417e543c6348bd9d25283d6c1",
-          "createdAt": "2026-05-25T16:54:47Z",
-          "updatedAt": "2026-12-24T16:59:26Z",
-          "community": {
-            "id": "backend-br",
-            "name": "backend-br",
-            "repository": "backend-br/vagas",
-            "url": "https://github.com/backend-br/vagas",
-            "avatarUrl": "https://github.com/backend-br.png?size=80"
-          }
-        }
-      ],
-      "deduplication": {
-        "sourceCount": 1
-      },
-      "freshness": {
-        "ageDays": 213,
-        "publishedAt": "2026-05-25T16:54:47Z",
         "status": "stale"
       }
     }
