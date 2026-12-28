@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { writeSegmentedSnapshot } from "../src/modules/snapshot/write-segmented-snapshot.mjs";
+import { staticApiManifestPath, staticApiPagePath, toFile } from "../src/modules/snapshot/static-api/paths.mjs";
 import { writeJsonIfChanged } from "../src/modules/storage/write-json-if-changed.mjs";
 
 async function withTempDir(callback) {
@@ -172,6 +173,50 @@ test("writeSegmentedSnapshot ignores generatedAt-only snapshot changes", async (
     assert.equal(globalIndexContent, `${JSON.stringify(globalIndexPayload, null, 2)}\n`);
     assert.equal(countryIndexContent, `${JSON.stringify(countryIndexPayload, null, 2)}\n`);
     assert.equal(repositoryContent, `${JSON.stringify(repositoryPayload, null, 2)}\n`);
+  });
+});
+
+test("mobile pages share the published manifest clock even when only one listing changes", async () => {
+  await withTempDir(async (root) => {
+    const first = "2026-12-28T00:27:59.405Z";
+    const second = "2026-12-28T10:40:46.318Z";
+    const third = "2026-12-28T12:00:00.000Z";
+    const read = async path => JSON.parse(await readFile(join(root, path), "utf8"));
+    const publish = (generatedAt, title) => {
+      const pages = [1, 2, 3].map(page => ({ page, file: staticApiPagePath(page), count: 1 }));
+      const staticApiFiles = [
+        ...pages.map(({ page, file }) => toFile(root, file, {
+          generatedAt, page, items: [{ id: page, title: page === 1 ? title : "unchanged" }],
+        })),
+        toFile(root, "api/communities.json", { generatedAt, items: [] }),
+        toFile(root, staticApiManifestPath(), { generatedAt, dataHash: title, pages }),
+      ];
+      return writeSegmentedSnapshot({
+        snapshotRootDir: root, countrySnapshots: [], staticApiFiles,
+        globalIndex: toFile(root, "index.json", {
+          generatedAt, countries: [], staticApi: { files: staticApiFiles.map(f => f.relativePath) },
+        }),
+      });
+    };
+
+    await publish(first, "original");
+    const { changedFiles } = await publish(second, "updated");
+    const manifest = await read(staticApiManifestPath());
+    assert.equal(manifest.generatedAt, second);
+    for (const { file } of manifest.pages) {
+      assert.equal((await read(file)).generatedAt, manifest.generatedAt);
+      assert.ok(changedFiles.includes(file));
+    }
+    assert.equal((await read("api/communities.json")).generatedAt, first);
+    assert.deepEqual(await publish(third, "updated"), { updated: false, changedFiles: [] });
+
+    // Repair an existing mixed generation without inventing a new manifest.
+    const last = staticApiPagePath(3);
+    const current = await read(last);
+    await writeJson(join(root, last), { ...current, generatedAt: first });
+    await publish(third, "updated");
+    assert.deepEqual(await read(last), current);
+    assert.deepEqual(await read(staticApiManifestPath()), manifest);
   });
 });
 

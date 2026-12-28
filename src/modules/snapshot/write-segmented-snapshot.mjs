@@ -1,5 +1,6 @@
 import { collectPreviousSnapshotFiles } from "./collect-previous-snapshot-files.mjs";
 import { pruneStaleSnapshotFiles } from "./prune-stale-snapshot-files.mjs";
+import { writeStaticApiFiles } from "./static-api/write-static-api-files.mjs";
 import { writeJsonIfChanged } from "../storage/write-json-if-changed.mjs";
 
 const SNAPSHOT_WRITE_OPTIONS = {
@@ -50,7 +51,7 @@ async function writeCountrySnapshot(countrySnapshot, changedFiles) {
 }
 
 /**
- * @param {{snapshotRootDir: string; globalIndex: {filePath: string; relativePath: string; payload: Record<string, unknown>}; countrySnapshots: Array<any>}} snapshot
+ * @param {{snapshotRootDir: string; globalIndex: {filePath: string; relativePath: string; payload: Record<string, unknown>}; countrySnapshots: Array<any>; staticApiFiles?: Array<any>}} snapshot
  */
 export async function writeSegmentedSnapshot(snapshot) {
   const previousFiles = await collectPreviousSnapshotFiles(snapshot.snapshotRootDir);
@@ -65,17 +66,7 @@ export async function writeSegmentedSnapshot(snapshot) {
     await writeCountrySnapshot(countrySnapshot, changedFiles);
   }
 
-  for (const staticApiFile of snapshot.staticApiFiles ?? []) {
-    const changed = await writeJsonIfChanged(
-      staticApiFile.filePath,
-      staticApiFile.payload,
-      SNAPSHOT_WRITE_OPTIONS,
-    );
-
-    if (changed) {
-      changedFiles.push(staticApiFile.relativePath);
-    }
-  }
+  await writeStaticApiFiles(snapshot.staticApiFiles ?? [], changedFiles, SNAPSHOT_WRITE_OPTIONS);
 
   // The audit reconstructs time-dependent fields from this clock. Even if the
   // counts are stable, changed pages must advance it. Keep true no-ops quiet.
