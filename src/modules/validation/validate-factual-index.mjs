@@ -51,11 +51,20 @@ export async function validateFactualIndex(rootDir) {
     failedRepositories: index.failedRepositories, previousStatus: await read("api/status.json"),
     previousStatusHistory: await read("api/status-history.json") });
   const jobs = [];
+  const manifest = await read("api/manifest.json");
+  verify(Number.isFinite(Date.parse(manifest.generatedAt)), "manifest generation");
   for (const { relativePath, payload } of expected) {
     files.add(relativePath);
     if (relativePath.startsWith("api/jobs/")) jobs.push(...Object.values(payload.items));
-    if (["api/status.json", "api/status-history.json", "api/manifest.json"].includes(relativePath)) continue;
+    if (relativePath === "api/manifest.json") {
+      verify(isDeepStrictEqual(manifest.pages, payload.pages), "manifest pages");
+      continue;
+    }
+    if (["api/status.json", "api/status-history.json"].includes(relativePath)) continue;
     const actual = await read(relativePath);
+    if (relativePath.startsWith("api/pages/")) {
+      verify(actual.generatedAt === manifest.generatedAt, "page generation");
+    }
     if ("generatedAt" in payload && "generatedAt" in actual) actual.generatedAt = payload.generatedAt;
     verify(isDeepStrictEqual(actual, JSON.parse(JSON.stringify(payload))), "public API " + relativePath.split("/")[1]);
   }
