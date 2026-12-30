@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T04:21:35.202Z",
+  "generatedAt": "2026-12-30T13:28:34.544Z",
   "page": 2,
   "pageSize": 20,
   "nextPage": "api/pages/page-0003.json",
@@ -9,11 +9,11 @@
     "gh_adc1c777e4f9cf6aec97e6b6",
     "gh_7a5fc9ff59c7e6ba5641e90f",
     "gh_e89ac86ac916c54d8013da27",
+    "gh_3af7b7f1cb517a436b702057",
     "gh_7c17d41a11070d7781299515",
     "gh_38fdd972b2ec513aa3307c6f",
     "gh_3ad7bdc35204ea0ccc342af8",
     "gh_f12187a6f9db3fd08703be81",
-    "gh_6ee5c31976b58995be8b656a",
     "gh_abc18a87f01200a3317a3019",
     "gh_b4197231ee36d78db1f0e1ba",
     "gh_8ac0a429ebaa2ee0a15c7681",
@@ -481,7 +481,7 @@
         "sourceCount": 1
       },
       "freshness": {
-        "ageDays": 42,
+        "ageDays": 43,
         "publishedAt": "2026-11-17T13:21:59Z",
         "status": "aging"
       }
@@ -782,6 +782,139 @@
       "freshness": {
         "ageDays": 69,
         "publishedAt": "2026-10-21T22:12:52Z",
+        "status": "aging"
+      }
+    },
+    {
+      "id": "gh_3af7b7f1cb517a436b702057",
+      "sourceId": "backend-br/vagas#12474",
+      "repository": "backend-br/vagas",
+      "factualVersion": 1,
+      "issueState": "open",
+      "contentHash": "9da58175ce185c08e1206804567a3b5a0bf751b9792f161242f312c91461e13f",
+      "createdAt": "2026-10-19T20:18:45Z",
+      "updatedAt": "2026-12-30T11:41:15Z",
+      "title": "Backend Developer Junior",
+      "jobLocation": {
+        "workModel": "remote",
+        "remoteScope": "unspecified",
+        "displayText": "Remote",
+        "confidence": "explicit"
+      },
+      "taxonomy": {
+        "areas": [
+          "backend"
+        ],
+        "technologies": [
+          "aws",
+          "dotnet",
+          "mysql",
+          "postgres",
+          "typescript",
+          "vue"
+        ],
+        "seniority": [
+          "junior"
+        ],
+        "employmentTypes": [
+          "employee"
+        ],
+        "workModels": [
+          "remote"
+        ],
+        "languages": []
+      },
+      "excerpt": "Backend Developer Junior · Remote · employee · AWS, .NET, MySQL, PostgreSQL, TypeScript, Vue",
+      "description": "Backend Developer Junior · Remote · employee · AWS, .NET, MySQL, PostgreSQL, TypeScript, Vue\n\nSource and license notices\n\nSource: backend-br/vagas\nOriginal posting: https://github.com/backend-br/vagas/issues/12474\nLicense: MIT — https://github.com/backend-br/vagas/blob/2f2261a3ade80734f267353adfe45ac82fe4979c/LICENSE\nMIT License\n\nCopyright (c) 2017-2026 Back-End Brasil\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.",
+      "sourceLocation": {
+        "country": "Brazil",
+        "countryCode": "BR",
+        "region": "South America"
+      },
+      "tags": [
+        "aws",
+        "backend",
+        "dotnet",
+        "employee",
+        "junior",
+        "mysql",
+        "postgres",
+        "remote",
+        "typescript",
+        "vue"
+      ],
+      "sourceTags": [
+        "aws",
+        "backend",
+        "dotnet",
+        "employee",
+        "junior",
+        "mysql",
+        "postgres",
+        "remote",
+        "typescript",
+        "vue"
+      ],
+      "sourceType": "github-issue",
+      "region": "South America",
+      "country": "Brazil",
+      "repositoryUrl": "https://github.com/backend-br/vagas",
+      "url": "https://github.com/backend-br/vagas/issues/12474",
+      "author": {
+        "id": "andregodeiro",
+        "name": "andregodeiro",
+        "handle": "andregodeiro",
+        "avatarUrl": "https://github.com/andregodeiro.png?size=80"
+      },
+      "community": {
+        "id": "backend-br",
+        "name": "backend-br",
+        "repository": "backend-br/vagas",
+        "url": "https://github.com/backend-br/vagas",
+        "avatarUrl": "https://github.com/backend-br.png?size=80"
+      },
+      "dataProvenance": {
+        "location": "unknown",
+        "salary": "unknown",
+        "seniority": "inferred",
+        "workModel": "declared"
+      },
+      "contentLicenses": [
+        {
+          "repository": "backend-br/vagas",
+          "spdx": "MIT",
+          "licenseUrl": "https://github.com/backend-br/vagas/blob/2f2261a3ade80734f267353adfe45ac82fe4979c/LICENSE",
+          "readmeUrl": "https://github.com/backend-br/vagas/blob/main/README.md",
+          "reviewedAt": "2026-11-23",
+          "basis": "MIT repository notice and explicit README licensing, assessed with GitHub Terms D.6; not universal employer authorization.",
+          "notice": "MIT License\n\nCopyright (c) 2017-2026 Back-End Brasil\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+        }
+      ],
+      "sources": [
+        {
+          "id": "gh_3af7b7f1cb517a436b702057",
+          "sourceId": "backend-br/vagas#12474",
+          "repository": "backend-br/vagas",
+          "repositoryUrl": "https://github.com/backend-br/vagas",
+          "url": "https://github.com/backend-br/vagas/issues/12474",
+          "contentHash": "9da58175ce185c08e1206804567a3b5a0bf751b9792f161242f312c91461e13f",
+          "createdAt": "2026-10-19T20:18:45Z",
+          "updatedAt": "2026-12-30T11:41:15Z",
+          "community": {
+            "id": "backend-br",
+            "name": "backend-br",
+            "repository": "backend-br/vagas",
+            "url": "https://github.com/backend-br/vagas",
+            "avatarUrl": "https://github.com/backend-br.png?size=80"
+          }
+        }
+      ],
+      "deduplication": {
+        "sourceCount": 1
+      },
+      "freshness": {
+        "ageDays": 71,
+        "publishedAt": "2026-10-19T20:18:45Z",
         "status": "aging"
       }
     },
@@ -1350,125 +1483,6 @@
       "freshness": {
         "ageDays": 83,
         "publishedAt": "2026-10-07T14:02:31Z",
-        "status": "aging"
-      }
-    },
-    {
-      "id": "gh_6ee5c31976b58995be8b656a",
-      "sourceId": "backend-br/vagas#12439",
-      "repository": "backend-br/vagas",
-      "factualVersion": 1,
-      "issueState": "open",
-      "contentHash": "d23e713bf5f6526900dbd54a0cff71c15969d183d35bc2ae1a8c9937287baff2",
-      "createdAt": "2026-10-06T12:49:47Z",
-      "updatedAt": "2026-12-28T04:41:05Z",
-      "title": "Senior Full Stack Engineer React",
-      "jobLocation": {
-        "workModel": "remote",
-        "remoteScope": "unspecified",
-        "displayText": "Remote",
-        "confidence": "explicit"
-      },
-      "taxonomy": {
-        "areas": [
-          "fullstack"
-        ],
-        "technologies": [
-          "react"
-        ],
-        "seniority": [
-          "senior"
-        ],
-        "employmentTypes": [],
-        "workModels": [
-          "remote"
-        ],
-        "languages": [
-          "en"
-        ]
-      },
-      "excerpt": "Senior Full Stack Engineer React · Remote · React",
-      "description": "Senior Full Stack Engineer React · Remote · React\n\nSource and license notices\n\nSource: backend-br/vagas\nOriginal posting: https://github.com/backend-br/vagas/issues/12439\nLicense: MIT — https://github.com/backend-br/vagas/blob/2f2261a3ade80734f267353adfe45ac82fe4979c/LICENSE\nMIT License\n\nCopyright (c) 2017-2026 Back-End Brasil\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.",
-      "sourceLocation": {
-        "country": "Brazil",
-        "countryCode": "BR",
-        "region": "South America"
-      },
-      "tags": [
-        "en",
-        "fullstack",
-        "react",
-        "remote",
-        "senior"
-      ],
-      "sourceTags": [
-        "en",
-        "fullstack",
-        "react",
-        "remote",
-        "senior"
-      ],
-      "sourceType": "github-issue",
-      "region": "South America",
-      "country": "Brazil",
-      "repositoryUrl": "https://github.com/backend-br/vagas",
-      "url": "https://github.com/backend-br/vagas/issues/12439",
-      "author": {
-        "id": "Claudiaantunesdelima",
-        "name": "Claudiaantunesdelima",
-        "handle": "Claudiaantunesdelima",
-        "avatarUrl": "https://github.com/Claudiaantunesdelima.png?size=80"
-      },
-      "community": {
-        "id": "backend-br",
-        "name": "backend-br",
-        "repository": "backend-br/vagas",
-        "url": "https://github.com/backend-br/vagas",
-        "avatarUrl": "https://github.com/backend-br.png?size=80"
-      },
-      "dataProvenance": {
-        "location": "unknown",
-        "salary": "unknown",
-        "seniority": "inferred",
-        "workModel": "declared"
-      },
-      "applicationHash": "a6fa67d029e0a434299056b9422499163fbe45de7e9cad56699d0026fcc182bb",
-      "contentLicenses": [
-        {
-          "repository": "backend-br/vagas",
-          "spdx": "MIT",
-          "licenseUrl": "https://github.com/backend-br/vagas/blob/2f2261a3ade80734f267353adfe45ac82fe4979c/LICENSE",
-          "readmeUrl": "https://github.com/backend-br/vagas/blob/main/README.md",
-          "reviewedAt": "2026-11-23",
-          "basis": "MIT repository notice and explicit README licensing, assessed with GitHub Terms D.6; not universal employer authorization.",
-          "notice": "MIT License\n\nCopyright (c) 2017-2026 Back-End Brasil\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
-        }
-      ],
-      "sources": [
-        {
-          "id": "gh_6ee5c31976b58995be8b656a",
-          "sourceId": "backend-br/vagas#12439",
-          "repository": "backend-br/vagas",
-          "repositoryUrl": "https://github.com/backend-br/vagas",
-          "url": "https://github.com/backend-br/vagas/issues/12439",
-          "contentHash": "d23e713bf5f6526900dbd54a0cff71c15969d183d35bc2ae1a8c9937287baff2",
-          "createdAt": "2026-10-06T12:49:47Z",
-          "updatedAt": "2026-12-28T04:41:05Z",
-          "community": {
-            "id": "backend-br",
-            "name": "backend-br",
-            "repository": "backend-br/vagas",
-            "url": "https://github.com/backend-br/vagas",
-            "avatarUrl": "https://github.com/backend-br.png?size=80"
-          }
-        }
-      ],
-      "deduplication": {
-        "sourceCount": 1
-      },
-      "freshness": {
-        "ageDays": 84,
-        "publishedAt": "2026-10-06T12:49:47Z",
         "status": "aging"
       }
     },
@@ -2238,7 +2252,7 @@
         "sourceCount": 1
       },
       "freshness": {
-        "ageDays": 112,
+        "ageDays": 113,
         "publishedAt": "2026-09-08T11:29:19Z",
         "status": "stale"
       }
@@ -2381,7 +2395,7 @@
         "sourceCount": 1
       },
       "freshness": {
-        "ageDays": 117,
+        "ageDays": 118,
         "publishedAt": "2026-09-03T11:53:48Z",
         "status": "stale"
       }
@@ -2556,7 +2570,7 @@
         "sourceCount": 2
       },
       "freshness": {
-        "ageDays": 124,
+        "ageDays": 125,
         "publishedAt": "2026-08-27T13:15:43Z",
         "status": "stale"
       }
