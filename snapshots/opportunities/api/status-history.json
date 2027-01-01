@@ -1,7 +1,18 @@
 {
-  "generatedAt": "2027-01-01T01:45:43.551Z",
+  "generatedAt": "2027-01-01T10:30:49.888Z",
   "retentionDays": 30,
   "runs": [
+    {
+      "startedAt": "2027-01-01T10:30:18.624Z",
+      "completedAt": "2027-01-01T10:30:49.888Z",
+      "durationMs": 31264,
+      "outcome": "healthy",
+      "communities": 16,
+      "successful": 16,
+      "failed": 0,
+      "noOpenings": 10,
+      "openOpportunities": 42
+    },
     {
       "startedAt": "2027-01-01T01:45:11.066Z",
       "completedAt": "2027-01-01T01:45:43.551Z",
@@ -875,7 +886,7 @@
   "days": [
     {
       "date": "2027-01-01",
-      "runs": 1,
+      "runs": 2,
       "partialRuns": 0,
       "failedCommunityRuns": 0,
       "latestOpenOpportunities": 42
